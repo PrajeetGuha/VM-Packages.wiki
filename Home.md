@@ -34,16 +34,25 @@ The id should have the following format: `toolName.vm`
 For packages that install tools via URLs, use the tool's version string and follow the Chocolatey versioning standards:
 - https://docs.chocolatey.org/en-us/create/create-packages#versioning-recommendations
 
-> NOTE: Versioning can be both simple and complicated. The best recommendation
-is to use the same versioning that the installable/portable application
+> Use the same versioning that the installable/portable application
 uses. With Chocolatey you get four version segments. If the application
 only uses 1, 2 or 3 version segments, follow suit.
 
 For example, if a tool's version is `7.6`, use this value instead of `7.6.0`.
 
+> When the fourth segment is already used, it is recommended to add two zeroes (00) to the end of the version.
+
+For example, `1.3.4.500` instead  `1.3.4.5`.
+
 **What if there is no clear version?**
 
 - If the tool/code does NOT specify a version, use the scheme `0.0.0.YYYYMMDD` until a version is specified/made obvious by the tool's creator/maintainer.
+
+**What if I modify a package without changing the tool version?**
+
+If you modify a package without changing the tool version (for example to fix a bug in the package), you need to update the version by adding the current date to the 4th segment using the format `YYYMMDD`. For example, `1.6.2` to `1.6.2.20220113` and `3.02` to `3.02.0.20220113`.
+
+When the fourth segment is already used in the tool, increase the 4th segment, to which two zeros (00) has been added. For example `1.3.4.500` to `1.3.4.501` and `1.3.4.501` to `1.3.4.502`.
 
 ##### Metapackages
 A `metapackage` is a package that installs and configures other packages via *dependencies*. For metapackages, use the version scheme `0.0.0.YYYMMDD` (e.g., `0.0.0.20210521`) and only include metadata relevant to the metapackage in the `.nuspec` file -- nothing specific to the packages it installs (since there can be many).
