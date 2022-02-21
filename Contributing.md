@@ -296,7 +296,7 @@ VM-Assert-Path $shortcut
 ```
 
 ***
-# Path Passing
+## Path Passing
 When using a file path variable as an argument to an external program, properly quote the path so that it will work correctly even if it has spaces in the path. For instance:
 
 ```PowerShell
