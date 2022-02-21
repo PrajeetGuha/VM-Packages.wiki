@@ -339,7 +339,7 @@ From [MSDN](https://docs.microsoft.com/en-us/powershell/module/microsoft.powersh
 If it data would be displayed in the console, pipe to Out-Null to prevent users from seeing the output in the console
 
 ### Guidance
-If data would be displayed in the console, pipe to `Out-Null` to prevent users from seeing the output in the console. However, to simply suppress errors and continue executing, use `-ea 0`.`
+If data would be displayed in the console, pipe to `Out-Null` to prevent users from seeing the output in the console. However, to simply suppress errors and continue executing, use `-ea 0`.
 
 ## What to use instead of `${Env:TEMP}`?
 Use `${Env:USERPROFILE}\AppData\Local\Temp`. If Chocolatey's cache location is updated, the value `${Env:TEMP}` is remapped in `choco.exe` to Chocolatey's cache location. This can cause unwanted side-effects in your scripts.
