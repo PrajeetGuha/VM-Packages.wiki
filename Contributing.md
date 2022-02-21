@@ -321,7 +321,7 @@ VM-Assert-Path $shortcut
 ***
 # Testing
 
-We use GitHub actions to run several checks and tests in every PR. Check the [ci.yml workflow](https://github.com/mandiant/VM-Packages/blob/main/.github/workflows/ci.yml). **Only PRs were all test succeed can be merged.**
+We use GitHub actions to run several checks and tests in every pull request (PR). Check the [ci.yml workflow](https://github.com/mandiant/VM-Packages/blob/main/.github/workflows/ci.yml). **Only PRs were all test succeed can be merged.**
 
 The scripts in the [test folder](https://github.com/mandiant/VM-Packages/tree/main/scripts/test) can be useful for local testing.
 
