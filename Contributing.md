@@ -1,10 +1,6 @@
-Welcome to the VM-Packages wiki! :smiley:
+Welcome to the VM-Packages wiki! :smiley: We would love that you contribute to the project by adding the packages and/or fixing/updating existent ones. Here's a great way to get started.
 
-# Contributing
-
-We would love that you add new VM packages and/or help us maintaining the existing one. Here's a great way to get started.
-
-We use Chocolatey: https://chocolatey.org
+We use [Chocolatey](https://chocolatey.org).
 
 
 # nuspec
