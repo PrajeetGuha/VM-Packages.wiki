@@ -7,8 +7,8 @@ We would love that you add new VM packages and/or help us maintaining the existi
 We use Chocolatey: https://chocolatey.org
 
 
-## nuspec
-### Template
+# nuspec
+## Template
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
@@ -23,14 +23,14 @@ We use Chocolatey: https://chocolatey.org
   </metadata>
 </package>
 ```
-### Fields
+## Fields
 Our packages are expected to be installed automatically by a script, so simplicity and maintainability is more important than providing detailed information in the `.nuspec`. Because of that, the `.nuspec` file should only contain the following fields.
 
-#### id
+### id
 The id should have the following format: `toolName.vm`
 
-#### version
-##### Non-metapackages
+### version
+#### Non-metapackages
 For packages that install tools via URLs and use three or fewer segments, use the tool's version string. For tools that use four segments, use the tool version for the segments one to three and the current date in the format `0.0.0.YYYYMMDD`for the forth one.
 
 For example:
@@ -48,24 +48,24 @@ For example:
 
 **The version needs to be increased every time you modify an existent package.** If you modify a package without changing the tool version (for example to fix a bug in the package), you need to update the version by adding the current date to the 4th segment using the format `YYYMMDD`. For example, `1.6.2` to `1.6.2.20220113` and `3.02` to `3.02.0.20220113`.
 
-##### Metapackages
+#### Metapackages
 A `metapackage` is a package that installs and configures other packages via *dependencies*. For metapackages, use the version scheme `0.0.0.YYYMMDD` (e.g., `0.0.0.20210521`) and only include metadata relevant to the metapackage in the `.nuspec` file -- nothing specific to the packages it installs (since there can be many).
 
 **Version Exception!!**
 - When a metapackage is named after and installs/configures a specific tool (for instance `cygwin.vm` that installs/configures `cygwin`) lock the dependency version (e.g., `version="[3.2.0]"`) and use the locked version as the metapackage's version instead of the general scheme above.
 
-#### description
+### description
 The description should be short and not include version specific details or other information that is likely to change in a future version.
 
-#### authors
+### authors
 Authors of software comma separated.
 
-#### dependencies
+### dependencies
 `common.vm` should be included in the dependencies for every package.
 
 ***
-## Coding Conventions
-### General
+# Coding Conventions
+## General
 Packages should depend on the package `common.vm` and import the module `vm.common` near the top of the code via:
 
 > Import-Module vm.common -Force -DisableNameChecking
@@ -73,7 +73,7 @@ Packages should depend on the package `common.vm` and import the module `vm.comm
 This module, [packages/common.vm/tools/vm.common/vm.common.psm1](https://github.com/mandiant/VM-packages/blob/main/packages/common.vm/tools/vm.common/vm.common.psm1), defines functions that start with `VM-` to reuse code amongst packages and make package creation easier.
 
 ***
-### Standard Template
+## Standard Template
 
 Use this standard template to ensure all errors are properly logged.
 
@@ -88,7 +88,7 @@ try {
 }
 ```
 
-### ZIP Packages Template
+## ZIP Packages Template
 
 For software that is downloaded as a ZIP file from a URL and does not require any special installation steps, use the `VM-Install-From-Zip` function. For example, check the [capa installer](https://github.com/mandiant/VM-packages/blob/main/packages/capa.vm/tools/chocolateyinstall.ps1).
 
@@ -144,7 +144,7 @@ try {
 }
 ```
 
-### Standard Uninstaller Template
+## Standard Uninstaller Template
 
 For software that does not require any special uninstall steps, use the `VM-Uninstall` function. For example, check the [capa uninstaller](https://github.com/mandiant/VM-packages/blob/main/packages/capa.vm/tools/chocolateyuninstall.ps1).
 ```PowerShell
@@ -158,7 +158,7 @@ VM-Uninstall $toolName $category
 ```
 
 ***
-### Help Packages Fail when Installing
+## Help Packages Fail when Installing
 Package installers should set their error preferences to `Stop` when possible to ensure Chocolatey is notified of errors and that the packaged failed to install. This should be the first line of an installer (e.g., `chocolateyInstall.ps1`):
 
 ```PowerShell
@@ -200,7 +200,7 @@ VM-Assert-Path (Join-Path $toolDir 'x64dbgpy.h')
 ```
 
 ***
-### Uninstalling is Best Effort
+## Uninstalling is Best Effort
 
 When uninstalling a package we do our best effort to remove everything related to the package. But this is not always possible (at least not in an easy way). Because of that, the uninstall shouldn't fail if any of the steps fail. This should be the first line of an uninstaller (e.g., `chocolateyUninstall.ps1`):
 
@@ -209,7 +209,7 @@ $ErrorActionPreference = 'Continue'
 ```
 
 ***
-### ZIP Files
+## ZIP Files
 If installing the contents of a ZIP file (i.e., using `Install-ChocolateyZipPackage`) preface the installation with the line of code below to assist potential upgrades:
 
 ```PowerShell
@@ -219,43 +219,43 @@ VM-Remove-PreviousZipPackage ${Env:chocolateyPackageFolder}
 The helper function above reads a `.txt` file within the Chocolatey package folder that lists line by line the location of each file copied to disk from the installed ZIP file and deletes each file.
 
 ***
-### Best Practices
+## Best Practices
 Below are common variables used throughout most of our `chocolateyInstall.ps1` files. Please reuse these names so each installer file feels and reads similar.
 
-#### `$toolName`
+### `$toolName`
 The name of the tool being installed, normally different from the package name. For example `fakenet-ng.vm` (package name) vs `FakeNet-NG` (tool name).
 
-###### Example
+##### Example
 ```PowerShell
 $toolName = 'FakeNet-NG'
 ```
 
-#### `$toolDir`
+### `$toolDir`
 Represents the directory where the tool is actually installed. Typically a subdirectory inside the tools directory (i.e., `${Env:RAW_TOOLS_DIR}`); however, this can also be somewhere like `${Env:ProgramFiles}`.
 
-###### Example
+##### Example
 ```PowerShell
 $toolDir = Join-Path ${Env:RAW_TOOLS_DIR} $toolName
 ```
 
-#### `$shortcutDir`
+### `$shortcutDir`
 Path to a subdirectory inside the tools shortcuts directory (`${Env:TOOL_LIST_DIR}`). The subdirectory represents the tool category. Possible values: `Android`, `Debuggers`, `Decompilers`, `Delphi`, `Developer Tools`, `Disassemblers`, `dotNet`, `Flash`, `Forensic`, `Hex Editors`, `Java`, `Javascript`, `Net`, `Office`, `PDF`, `Pentest`, `PowerShell`, `Python`, `Text Editors`, `Utilities`, `VB`, and `Web Application`.
 
-###### Example
+##### Example
 ```PowerShell
 $shortcutDir = Join-Path ${Env:TOOL_LIST_DIR} 'Utilities'
 ```
 
-#### `$shortcut`
+### `$shortcut`
 The `.LNK` shortcut file that opens the tool. This file is located in the `$shortcutDir`.
 ```PowerShell
 $shortcut = Join-Path $shortcutDir "$toolName.lnk"
 ```
 
-#### `$packageArgs`
+### `$packageArgs`
 Arguments used to call `Install-ChocolateyZipPackage` or `Install-ChocolateyInstallPackage`.
 
-###### Example
+##### Example
 ```PowerShell
 $packageArgs = @{
   packageName   = ${Env:ChocolateyPackageName}
@@ -268,25 +268,25 @@ Install-ChocolateyZipPackage @packageArgs
 ```
 
 ***
-### Proxy Execution of a Tool
+## Proxy Execution of a Tool
 Some tools are command-line tools. The current method to execute command-line tools is to use a proxy such as `cmd.exe`. Below are the variables and an example showing how to execute a tool via a proxy.
 
-#### `$executablePath`
+### `$executablePath`
 Path to the tool's executable file. Generally used as the target of a shortcut and tool's file path added to the PATH.
 
-#### `$executableIcon`
+### `$executableIcon`
 Path to the tool's icon. If the tool executable has an icon within its resource section, you can reuse the tool's path (i.e., `$executablePath`).
 
-#### `$executableCmd`
+### `$executableCmd`
 Proxy to execute the tool's executable -- typically `cmd.exe`.
 
-#### `$executableDir`
+### `$executableDir`
 Working directory to execute the tool from.
 
-#### `$executableArgs`
+### `$executableArgs`
 Additional command-line arguments to pass to the tool.
 
-##### Example
+#### Example
 ```PowerShell
 $executablePath = Join-Path $toolsDir 'capa.exe' -Resolve
 $executableIcon = $executablePath
@@ -300,7 +300,7 @@ VM-Assert-Path $shortcut
 ```
 
 ***
-### Path Passing
+# Path Passing
 When using a file path variable as an argument to an external program, properly quote the path so that it will work correctly even if it has spaces in the path. For instance:
 
 ```PowerShell
@@ -309,7 +309,7 @@ $executableArgs = "/K `"cd `"$executableDir`" && `"$executablePath`" --help`""
 
 See full example below:
 
-##### Example
+#### Example
 ```PowerShell
 $executablePath = Join-Path $toolsDir 'capa.exe' -Resolve
 $executableIcon = $executablePath
@@ -322,25 +322,29 @@ Install-ChocolateyShortcut -shortcutFilePath $shortcut -targetPath $executableCm
 VM-Assert-Path $shortcut
 ```
 
-## FAQ
+***
+# Testing
 
-### When to use `Out-Null`?
+We use GitHub actions to run several checks and tests in every PR. Check the [ci.yml workflow](https://github.com/mandiant/VM-Packages/blob/main/.github/workflows/ci.yml). **Only PRs were all test succeed can be merged.**
+
+The scripts in the [test folder](https://github.com/mandiant/VM-Packages/tree/main/scripts/test) can be useful for local testing.
+
+***
+# FAQ
+
+## When to use `Out-Null`?
 From [MSDN](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/out-null?view=powershell-7.1):
 
 > The Out-Null cmdlet sends its output to NULL, in effect, removing it from the pipeline and preventing the output to be displayed at the screen.
 If it data would be displayed in the console, pipe to Out-Null to prevent users from seeing the output in the console
 
-#### Guidance
+### Guidance
 If data would be displayed in the console, pipe to `Out-Null` to prevent users from seeing the output in the console. However, to simply suppress errors and continue executing, use `-ea 0`.`
 
-### What to use instead of `${Env:TEMP}`?
+## What to use instead of `${Env:TEMP}`?
 Use `${Env:USERPROFILE}\AppData\Local\Temp`. If Chocolatey's cache location is updated, the value `${Env:TEMP}` is remapped in `choco.exe` to Chocolatey's cache location. This can cause unwanted side-effects in your scripts.
 
-
-## Testing
-
-# FAQ
-## Chocolatey links
+# Chocolatey links
 - https://docs.chocolatey.org/en-us/troubleshooting#the-request-was-aborted-could-not-create-ssltls-secure-channel
 - https://docs.chocolatey.org/en-us/troubleshooting#powershell-output-stops
 - https://docs.chocolatey.org/en-us/troubleshooting#package-not-installed.the-package-was-not-found-with-the-sources-listed
