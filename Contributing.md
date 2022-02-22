@@ -1,4 +1,4 @@
-Welcome to the VM-Packages wiki! :smiley: We would love that you contribute to the project by adding the packages and/or fixing/updating existent ones. Here's a great way to get started.
+Welcome to the VM-Packages wiki! :smiley: We would love for you to contribute to the project by adding new packages and/or fixing/updating existent ones. Here's a great way to get started.
 
 We use [Chocolatey](https://chocolatey.org).
 
@@ -20,14 +20,19 @@ We use [Chocolatey](https://chocolatey.org).
 </package>
 ```
 ## Fields
-Our packages are expected to be installed automatically by a script, so simplicity and maintainability is more important than providing detailed information in the `.nuspec`. Because of that, the `.nuspec` file should only contain the following fields.
+Our packages are expected to be installed automatically by a script, so simplicity and maintainability is more important than providing detailed information in the `.nuspec`. Because of that, the `.nuspec` file should only contain the fields below:
+- id
+- version
+- description
+- authors
+- dependencies
 
 ### id
-The id should have the following format: `toolName.vm`
+The `id` should have the following format: `toolName.vm`
 
 ### version
 #### Non-metapackages
-For packages that install tools via URLs and use three or fewer segments, use the tool's version string. For tools that use four segments, use the tool version for the segments one to three and the current date in the format `0.0.0.YYYYMMDD`for the forth one.
+For packages that install tools via URLs and use three or fewer version segments, use the tool's version string. For tools that use four version segments, use the tool's version segments one through three and the current date in the format `0.0.0.YYYYMMDD` for the fourth segment.
 
 For example:
 ```
@@ -40,12 +45,12 @@ For example:
 
 - If the tool/code does NOT specify a version, use the scheme `0.0.0.YYYYMMDD` until a version is specified/made obvious by the tool's creator/maintainer.
 
-**What if I modify a package without changing the tool version?**
+**When do I update the a package's version string?**
 
-**The version needs to be increased every time you modify an existent package.** If you modify a package without changing the tool version (for example to fix a bug in the package), you need to update the version by adding the current date to the 4th segment using the format `YYYMMDD`. For example, `1.6.2` to `1.6.2.20220113` and `3.02` to `3.02.0.20220113`.
+**The version needs to be increased every time you modify an existing package.** For example, if you fix a bug in a package, you need to update the nuspec version string. Our guidance is to add the current date to the 4th segment using the format `YYYMMDD`. For example, `1.6.2` becomes `1.6.2.20220113` and `3.02` becomes `3.02.0.20220113`. If the date is already in the 4th segment, you can increment it to the next day (e.g., `20220113' -> `20220114`) and when the PR is merged it should be good to go.
 
 #### Metapackages
-A `metapackage` is a package that installs and configures other packages via *dependencies*. For metapackages, use the version scheme `0.0.0.YYYMMDD` (e.g., `0.0.0.20210521`) and only include metadata relevant to the metapackage in the `.nuspec` file -- nothing specific to the packages it installs (since there can be many).
+A `metapackage` is a package that installs and configures other packages via *dependencies*. For metapackages, use the version scheme `0.0.0.YYYMMDD` (e.g., `0.0.0.20210521`) and only include metadata relevant to the metapackage itself in the `.nuspec` file -- nothing specific to the packages it installs (since there can be many).
 
 **Version Exception!!**
 - When a metapackage is named after and installs/configures a specific tool (for instance `cygwin.vm` that installs/configures `cygwin`) lock the dependency version (e.g., `version="[3.2.0]"`) and use the locked version as the metapackage's version instead of the general scheme above.
@@ -54,7 +59,7 @@ A `metapackage` is a package that installs and configures other packages via *de
 The description should be short and not include version specific details or other information that is likely to change in a future version.
 
 ### authors
-Authors of software comma separated.
+Authors of the software comma separated.
 
 ### dependencies
 `common.vm` should be included in the dependencies for every package.
@@ -235,7 +240,7 @@ $toolDir = Join-Path ${Env:RAW_TOOLS_DIR} $toolName
 ```
 
 ### `$shortcutDir`
-Path to a subdirectory inside the tools shortcuts directory (`${Env:TOOL_LIST_DIR}`). The subdirectory represents the tool category. Possible values: `Android`, `Debuggers`, `Decompilers`, `Delphi`, `Developer Tools`, `Disassemblers`, `dotNet`, `Flash`, `Forensic`, `Hex Editors`, `Java`, `Javascript`, `Net`, `Office`, `PDF`, `Pentest`, `PowerShell`, `Python`, `Text Editors`, `Utilities`, `VB`, and `Web Application`.
+Path to a subdirectory inside the tools shortcuts directory (i.e., `${Env:TOOL_LIST_DIR}`). The subdirectory represents the tool category. Possible values: `Android`, `Debuggers`, `Decompilers`, `Delphi`, `Developer Tools`, `Disassemblers`, `dotNet`, `Flash`, `Forensic`, `Hex Editors`, `Java`, `Javascript`, `Net`, `Office`, `PDF`, `Pentest`, `PowerShell`, `Python`, `Text Editors`, `Utilities`, `VB`, and `Web Application`.
 
 ##### Example
 ```PowerShell
