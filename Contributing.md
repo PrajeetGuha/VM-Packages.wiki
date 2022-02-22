@@ -2,6 +2,23 @@ Welcome to the VM-Packages wiki! :smiley: We would love for you to contribute to
 
 We use [Chocolatey](https://chocolatey.org).
 
+# Quick Start
+To create a new package for a tool you want, you'll need to create a few folders and files with lowercase names:
+1. Folder with the naming convention `toolname.vm` or `tool-name.vm`
+2. Within that folder, create:
+    1. A [nuspec file](#nuspec) named `toolname.vm.nuspec` or `tool-name.vm.nuspec`
+    2. A folder named `tools`
+3. Within the `tools` folder, create:
+    1. A file named `chocolateyinstall.ps1`
+    2. A file named `chocolateyuninstall.ps1`
+
+Now that you have the package structure created, you need to fill in the appropriate files. Below is an overview of what each file is for:
+- [nuspec file](#nuspec) contains metadata about the tool your package will download and install
+- `chocolateyinstall.ps1` contains the instructions for how to download and install your tool
+- `chocolateyuninstall.ps1` contains the instructions for how to uninstall your tool
+
+Please read over the remaining documentation below before you fill out the files above. The documentation will guide you on various templates and coding conventions as well as answer some questions you may have. 
+
 
 # nuspec
 ## Template
@@ -91,7 +108,7 @@ try {
 
 ## ZIP Packages Template
 
-For software that is downloaded as a ZIP file from a URL and does not require any special installation steps, use the `VM-Install-From-Zip` function. For example, check the [capa installer](https://github.com/mandiant/VM-packages/blob/main/packages/capa.vm/tools/chocolateyinstall.ps1).
+For executables that are downloaded as a ZIP file from a URL and does not require any special installation steps, use the `VM-Install-From-Zip` function. For example, check the [capa installer](https://github.com/mandiant/VM-packages/blob/main/packages/capa.vm/tools/chocolateyinstall.ps1).
 
 > NOTE: This assumes there is an executable after unzipping named `$toolName.exe`.
 
