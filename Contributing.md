@@ -79,7 +79,11 @@ The description should be short and not include version specific details or othe
 Authors of the software comma separated.
 
 ### dependencies
-`common.vm` should be included in the dependencies for every package.
+`common.vm` should be included in the dependencies for every package. Fix all dependencies to avoid an update breaks the package. For example:
+
+```
+<dependency id="notepadplusplus" version="[8.4.5]" />
+```
 
 ***
 # Coding Conventions
