@@ -1,24 +1,22 @@
-Welcome to the VM-Packages wiki! :smiley: We would love for you to contribute to the project by adding new packages and/or fixing/updating existent ones. Here's a great way to get started.
+This page provides further details on the various conventions VM packages should adhere to.
+Most of this information is implemented in the [create_package_template.py](scripts\utils\create_package_template.py) script and the [GitHub Actions workflows](.github\workflows).
 
-We use [Chocolatey](https://chocolatey.org).
-
-# Quick Start
-To create a new package for a tool you want, you'll need to create a few folders and files with lowercase names:
-1. Folder with the naming convention `toolname.vm` or `tool-name.vm`
-2. Within that folder, create:
+## Package structure
+A tool package should use directories and files using all lowercase names.
+1. Directory with the naming convention `toolname.vm` or `tool-name.vm`
+2. Within this directory:
     1. A [nuspec file](#nuspec) named `toolname.vm.nuspec` or `tool-name.vm.nuspec`
-    2. A folder named `tools`
-3. Within the `tools` folder, create:
+    2. A directory named `tools`
+3. Within the `tools` directory:
     1. A file named `chocolateyinstall.ps1`
     2. A file named `chocolateyuninstall.ps1`
 
-Now that you have the package structure created, you need to fill in the appropriate files. Below is an overview of what each file is for:
+Below is an overview of what each file is for:
 - [nuspec file](#nuspec) contains metadata about the tool your package will download and install
 - `chocolateyinstall.ps1` contains the instructions for how to download and install your tool
 - `chocolateyuninstall.ps1` contains the instructions for how to uninstall your tool
 
-Please read over the remaining documentation below before you fill out the files above. The documentation will guide you on various templates and coding conventions as well as answer some questions you may have. 
-
+The following documentation provides further details on each file.
 
 # nuspec
 ## Template
@@ -36,8 +34,10 @@ Please read over the remaining documentation below before you fill out the files
   </metadata>
 </package>
 ```
+
 ## Fields
-Our packages are expected to be installed automatically by a script, so simplicity and maintainability is more important than providing detailed information in the `.nuspec`. Because of that, the `.nuspec` file should only contain the fields below:
+Our packages are expected to be installed automatically by a script, so simplicity and maintainability are more important than providing detailed information in the `.nuspec` file.
+Because of that, the `.nuspec` file must only contain the fields below:
 - id
 - version
 - description
@@ -352,23 +352,3 @@ We use GitHub actions to run several checks and tests in every pull request (PR)
 The scripts in the [test folder](https://github.com/mandiant/VM-Packages/tree/main/scripts/test) can be useful for local testing.
 
 ***
-# FAQ
-
-## When to use `Out-Null`?
-From [MSDN](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/out-null?view=powershell-7.1):
-
-> The Out-Null cmdlet sends its output to NULL, in effect, removing it from the pipeline and preventing the output to be displayed at the screen.
-If it data would be displayed in the console, pipe to Out-Null to prevent users from seeing the output in the console
-
-### Guidance
-If data would be displayed in the console, pipe to `Out-Null` to prevent users from seeing the output in the console. However, to simply suppress errors and continue executing, use `-ea 0`.
-
-## What to use instead of `${Env:TEMP}`?
-Use `${Env:USERPROFILE}\AppData\Local\Temp`. If Chocolatey's cache location is updated, the value `${Env:TEMP}` is remapped in `choco.exe` to Chocolatey's cache location. This can cause unwanted side-effects in your scripts.
-
-# Chocolatey links
-- https://docs.chocolatey.org/en-us/troubleshooting#the-request-was-aborted-could-not-create-ssltls-secure-channel
-- https://docs.chocolatey.org/en-us/troubleshooting#powershell-output-stops
-- https://docs.chocolatey.org/en-us/troubleshooting#package-not-installed.the-package-was-not-found-with-the-sources-listed
-- https://docs.chocolatey.org/en-us/troubleshooting#im-getting-a-403-unauthorized-issue-when-attempting-to-use-the-community-package-repository
-
