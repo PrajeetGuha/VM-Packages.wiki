@@ -96,8 +96,8 @@ $category = 'CATEGORY-NAME'
 VM-Uninstall $toolName $category
 ```
 
-## Best Practices
-### Error Handling
+# Best Practices
+## Error Handling
 Package installers should set their error preferences to `Stop` when possible to ensure Chocolatey is notified of errors and that the packaged failed to install. This should be the first line of an installer (e.g., `chocolateyInstall.ps1`):
 
 ```PowerShell
@@ -139,7 +139,7 @@ VM-Assert-Path (Join-Path $toolDir 'x64dbgpy.h')
 ```
 
 ***
-### Uninstalling is Best Effort
+## Uninstalling is Best Effort
 
 When uninstalling a package we do our best effort to remove everything related to the package. But this is not always possible (at least not in an easy way). Because of that, the uninstall shouldn't fail if any of the steps fail. This should be the first line of an uninstaller (e.g., `chocolateyUninstall.ps1`):
 
@@ -148,7 +148,7 @@ $ErrorActionPreference = 'Continue'
 ```
 
 ***
-### ZIP Files Cleanup Previous Files
+## ZIP Files Cleanup Previous Files
 If installing the contents of a ZIP file (i.e., using `Install-ChocolateyZipPackage`) preface the installation with the line of code below to assist potential upgrades:
 
 ```PowerShell
@@ -158,10 +158,10 @@ VM-Remove-PreviousZipPackage ${Env:chocolateyPackageFolder}
 The helper function above reads a `.txt` file within the Chocolatey package folder that lists line by line the location of each file copied to disk from the installed ZIP file and deletes each file.
 
 ***
-### Common Variable Names
+## Common Variable Names
 Below are common variables used throughout most of our `chocolateyInstall.ps1` files. Please reuse these names so each installer file feels and reads similar.
 
-#### `$toolName`
+### `$toolName`
 The name of the tool being installed, normally different from the package name. For example `fakenet-ng.vm` (package name) vs `FakeNet-NG` (tool name).
 For example:
 
@@ -169,7 +169,7 @@ For example:
 $toolName = 'FakeNet-NG'
 ```
 
-#### `$toolDir`
+### `$toolDir`
 Represents the directory where the tool is actually installed. Typically, a subdirectory inside the tools directory (i.e., `${Env:RAW_TOOLS_DIR}`); however, this can also be somewhere like `${Env:ProgramFiles}`.
 For example:
 
@@ -177,7 +177,7 @@ For example:
 $toolDir = Join-Path ${Env:RAW_TOOLS_DIR} $toolName
 ```
 
-#### `$shortcutDir`
+### `$shortcutDir`
 Path to a subdirectory inside the tools shortcuts directory (i.e., `${Env:TOOL_LIST_DIR}`). The subdirectory represents the tool category. Possible values: `Android`, `Debuggers`, `Decompilers`, `Delphi`, `Developer Tools`, `Disassemblers`, `dotNet`, `Flash`, `Forensic`, `Hex Editors`, `Java`, `Javascript`, `Net`, `Office`, `PDF`, `Pentest`, `PowerShell`, `Python`, `Text Editors`, `Utilities`, `VB`, and `Web Application`.
 For example:
 
@@ -185,7 +185,7 @@ For example:
 $shortcutDir = Join-Path ${Env:TOOL_LIST_DIR} 'Utilities'
 ```
 
-#### `$shortcut`
+### `$shortcut`
 The `.LNK` shortcut file that opens the tool. This file is located in the `$shortcutDir`.
 For example:
 
@@ -193,7 +193,7 @@ For example:
 $shortcut = Join-Path $shortcutDir "$toolName.lnk"
 ```
 
-#### `$packageArgs`
+### `$packageArgs`
 Arguments used to call `Install-ChocolateyZipPackage` or `Install-ChocolateyInstallPackage`.
 For example:
 
@@ -208,22 +208,22 @@ $packageArgs = @{
 Install-ChocolateyZipPackage @packageArgs
 ```
 
-## Proxy Execution of a Tool
+# Proxy Execution of a Tool
 Some tools are command-line tools. The current method to execute command-line tools is to use a proxy such as `cmd.exe`. Below are the variables and an example showing how to execute a tool via a proxy.
 
-### `$executablePath`
+## `$executablePath`
 Path to the tool's executable file. Generally used as the target of a shortcut and tool's file path added to the PATH.
 
-### `$executableIcon`
+## `$executableIcon`
 Path to the tool's icon. If the tool executable has an icon within its resource section, you can reuse the tool's path (i.e., `$executablePath`).
 
-### `$executableCmd`
+## `$executableCmd`
 Proxy to execute the tool's executable -- typically `cmd.exe`.
 
-### `$executableDir`
+## `$executableDir`
 Working directory to execute the tool from.
 
-### `$executableArgs`
+## `$executableArgs`
 Additional command-line arguments to pass to the tool.
 For example:
 
@@ -239,8 +239,7 @@ Install-ChocolateyShortcut -shortcutFilePath $shortcut -targetPath $executableCm
 VM-Assert-Path $shortcut
 ```
 
-***
-## Path Passing
+# Path Passing
 When using a file path variable as an argument to an external program, properly quote the path so that it will work correctly even if it has spaces in the path.
 For example:
 
