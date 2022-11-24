@@ -1,23 +1,21 @@
-# Coding Conventions
-## Testing
+# Testing
 We use GitHub Actions to run several checks and tests in every pull request (PR). Check the [ci.yml workflow](https://github.com/mandiant/VM-Packages/blob/main/.github/workflows/ci.yml). **Only PRs were all test succeed can be merged.**
 
 The linter scripts in the [test folder](https://github.com/mandiant/VM-Packages/tree/main/scripts/test) can be useful for local testing.
 
-## Script to Generate Package Templates
-The package template generation script [create_package_template.py](https://github.com/mandiant/VM-Packages/blob/main/scripts/utils/create_package_template.py) can automate most of the initial file setup.
-In most cases this should be your starting point.
-
-## General
+# General
 Packages should depend on the package `common.vm` and import the module `vm.common` near the top of the code via:
 
 > Import-Module vm.common -Force -DisableNameChecking
 
 This module, [packages/common.vm/tools/vm.common/vm.common.psm1](https://github.com/mandiant/VM-packages/blob/main/packages/common.vm/tools/vm.common/vm.common.psm1), defines functions that start with `VM-` to reuse code amongst packages and make package creation easier.
 
-***
-## Standard Template
+# Templates
+## Script to Generate Package Templates
+The package template generation script [create_package_template.py](https://github.com/mandiant/VM-Packages/blob/main/scripts/utils/create_package_template.py) can automate most of the initial file setup.
+In most cases this should be your starting point.
 
+## Standard Template
 Use this standard template to ensure all errors are properly logged.
 
 ```PowerShell
@@ -32,7 +30,6 @@ try {
 ```
 
 ## ZIP Packages Template
-
 For executables that are downloaded as a ZIP file from a URL and does not require any special installation steps, use the `VM-Install-From-Zip` function. For example, check the [capa installer](https://github.com/mandiant/VM-packages/blob/main/packages/capa.vm/tools/chocolateyinstall.ps1).
 
 > NOTE: This assumes there is an executable after unzipping named `$toolName.exe`.
@@ -88,7 +85,6 @@ try {
 ```
 
 ## Standard Uninstaller Template
-
 For software that does not require any special uninstall steps, use the `VM-Uninstall` function. For example, check the [capa uninstaller](https://github.com/mandiant/VM-packages/blob/main/packages/capa.vm/tools/chocolateyuninstall.ps1).
 ```PowerShell
 $ErrorActionPreference = 'Continue'
@@ -100,7 +96,6 @@ $category = 'CATEGORY-NAME'
 VM-Uninstall $toolName $category
 ```
 
-***
 ## Best Practices
 ### Error Handling
 Package installers should set their error preferences to `Stop` when possible to ensure Chocolatey is notified of errors and that the packaged failed to install. This should be the first line of an installer (e.g., `chocolateyInstall.ps1`):
