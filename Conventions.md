@@ -1,7 +1,7 @@
 This page provides further details on the various conventions VM packages should adhere to.
-Most of this information is implemented in the [create_package_template.py](scripts\utils\create_package_template.py) script and the [GitHub Actions workflows](.github\workflows).
+Most of this information is implemented in the [create_package_template.py](https://github.com/mandiant/VM-Packages/blob/main/scripts/utils/create_package_template.py) script and the [GitHub Actions CI workflow](https://github.com/mandiant/VM-Packages/blob/main/.github/workflows/ci.yml).
 
-## Package structure
+# Package structure
 A tool package should use directories and files using all lowercase names.
 1. Directory with the naming convention `toolname.vm` or `tool-name.vm`
 2. Within this directory:
@@ -79,7 +79,7 @@ The description should be short and not include version specific details or othe
 Authors of the software comma separated.
 
 ### dependencies
-`common.vm` should be included in the dependencies for every package. Fix all dependencies to avoid an update breaks the package. For example:
+`common.vm` should be included in the dependencies for every package. Fix all dependencies to avoid that an update breaks the package. For example:
 
 ```
 <dependency id="notepadplusplus" version="[8.4.5]" />
@@ -87,6 +87,15 @@ Authors of the software comma separated.
 
 ***
 # Coding Conventions
+## Testing
+We use GitHub Actions to run several checks and tests in every pull request (PR). Check the [ci.yml workflow](https://github.com/mandiant/VM-Packages/blob/main/.github/workflows/ci.yml). **Only PRs were all test succeed can be merged.**
+
+The linter scripts in the [test folder](https://github.com/mandiant/VM-Packages/tree/main/scripts/test) can be useful for local testing.
+
+## Script to Generate Package Templates
+The package template generation script [create_package_template.py](https://github.com/mandiant/VM-Packages/blob/main/scripts/utils/create_package_template.py) can automate most of the initial file setup.
+In most cases this should be your starting point.
+
 ## General
 Packages should depend on the package `common.vm` and import the module `vm.common` near the top of the code via:
 
@@ -180,7 +189,8 @@ VM-Uninstall $toolName $category
 ```
 
 ***
-## Help Packages Fail when Installing
+## Best Practices
+### Error Handling
 Package installers should set their error preferences to `Stop` when possible to ensure Chocolatey is notified of errors and that the packaged failed to install. This should be the first line of an installer (e.g., `chocolateyInstall.ps1`):
 
 ```PowerShell
@@ -222,7 +232,7 @@ VM-Assert-Path (Join-Path $toolDir 'x64dbgpy.h')
 ```
 
 ***
-## Uninstalling is Best Effort
+### Uninstalling is Best Effort
 
 When uninstalling a package we do our best effort to remove everything related to the package. But this is not always possible (at least not in an easy way). Because of that, the uninstall shouldn't fail if any of the steps fail. This should be the first line of an uninstaller (e.g., `chocolateyUninstall.ps1`):
 
@@ -231,7 +241,7 @@ $ErrorActionPreference = 'Continue'
 ```
 
 ***
-## ZIP Files
+### ZIP Files Cleanup Previous Files
 If installing the contents of a ZIP file (i.e., using `Install-ChocolateyZipPackage`) preface the installation with the line of code below to assist potential upgrades:
 
 ```PowerShell
@@ -241,43 +251,45 @@ VM-Remove-PreviousZipPackage ${Env:chocolateyPackageFolder}
 The helper function above reads a `.txt` file within the Chocolatey package folder that lists line by line the location of each file copied to disk from the installed ZIP file and deletes each file.
 
 ***
-## Best Practices
+### Common Variable Names
 Below are common variables used throughout most of our `chocolateyInstall.ps1` files. Please reuse these names so each installer file feels and reads similar.
 
-### `$toolName`
+#### `$toolName`
 The name of the tool being installed, normally different from the package name. For example `fakenet-ng.vm` (package name) vs `FakeNet-NG` (tool name).
+For example:
 
-##### Example
 ```PowerShell
 $toolName = 'FakeNet-NG'
 ```
 
-### `$toolDir`
-Represents the directory where the tool is actually installed. Typically a subdirectory inside the tools directory (i.e., `${Env:RAW_TOOLS_DIR}`); however, this can also be somewhere like `${Env:ProgramFiles}`.
+#### `$toolDir`
+Represents the directory where the tool is actually installed. Typically, a subdirectory inside the tools directory (i.e., `${Env:RAW_TOOLS_DIR}`); however, this can also be somewhere like `${Env:ProgramFiles}`.
+For example:
 
-##### Example
 ```PowerShell
 $toolDir = Join-Path ${Env:RAW_TOOLS_DIR} $toolName
 ```
 
-### `$shortcutDir`
+#### `$shortcutDir`
 Path to a subdirectory inside the tools shortcuts directory (i.e., `${Env:TOOL_LIST_DIR}`). The subdirectory represents the tool category. Possible values: `Android`, `Debuggers`, `Decompilers`, `Delphi`, `Developer Tools`, `Disassemblers`, `dotNet`, `Flash`, `Forensic`, `Hex Editors`, `Java`, `Javascript`, `Net`, `Office`, `PDF`, `Pentest`, `PowerShell`, `Python`, `Text Editors`, `Utilities`, `VB`, and `Web Application`.
+For example:
 
-##### Example
 ```PowerShell
 $shortcutDir = Join-Path ${Env:TOOL_LIST_DIR} 'Utilities'
 ```
 
-### `$shortcut`
+#### `$shortcut`
 The `.LNK` shortcut file that opens the tool. This file is located in the `$shortcutDir`.
+For example:
+
 ```PowerShell
 $shortcut = Join-Path $shortcutDir "$toolName.lnk"
 ```
 
-### `$packageArgs`
+#### `$packageArgs`
 Arguments used to call `Install-ChocolateyZipPackage` or `Install-ChocolateyInstallPackage`.
+For example:
 
-##### Example
 ```PowerShell
 $packageArgs = @{
   packageName   = ${Env:ChocolateyPackageName}
@@ -289,7 +301,6 @@ $packageArgs = @{
 Install-ChocolateyZipPackage @packageArgs
 ```
 
-***
 ## Proxy Execution of a Tool
 Some tools are command-line tools. The current method to execute command-line tools is to use a proxy such as `cmd.exe`. Below are the variables and an example showing how to execute a tool via a proxy.
 
@@ -307,8 +318,8 @@ Working directory to execute the tool from.
 
 ### `$executableArgs`
 Additional command-line arguments to pass to the tool.
+For example:
 
-#### Example
 ```PowerShell
 $executablePath = Join-Path $toolsDir 'capa.exe' -Resolve
 $executableIcon = $executablePath
@@ -323,15 +334,14 @@ VM-Assert-Path $shortcut
 
 ***
 ## Path Passing
-When using a file path variable as an argument to an external program, properly quote the path so that it will work correctly even if it has spaces in the path. For instance:
+When using a file path variable as an argument to an external program, properly quote the path so that it will work correctly even if it has spaces in the path.
+For example:
 
 ```PowerShell
 $executableArgs = "/K `"cd `"$executableDir`" && `"$executablePath`" --help`""
 ```
 
-See full example below:
-
-#### Example
+And a full example:
 ```PowerShell
 $executablePath = Join-Path $toolsDir 'capa.exe' -Resolve
 $executableIcon = $executablePath
@@ -343,12 +353,3 @@ $shortcut = Join-Path $shortcutDir 'capa.lnk'
 Install-ChocolateyShortcut -shortcutFilePath $shortcut -targetPath $executableCmd -Arguments $executableArgs -WorkingDirectory $executableDir -IconLocation $executableIcon
 VM-Assert-Path $shortcut
 ```
-
-***
-# Testing
-
-We use GitHub actions to run several checks and tests in every pull request (PR). Check the [ci.yml workflow](https://github.com/mandiant/VM-Packages/blob/main/.github/workflows/ci.yml). **Only PRs were all test succeed can be merged.**
-
-The scripts in the [test folder](https://github.com/mandiant/VM-Packages/tree/main/scripts/test) can be useful for local testing.
-
-***
