@@ -9,9 +9,3 @@ If data would be displayed in the console, pipe to `Out-Null` to prevent users f
 
 # What to use instead of `${Env:TEMP}`?
 Use `${Env:USERPROFILE}\AppData\Local\Temp`. If Chocolatey's cache location is updated, the value `${Env:TEMP}` is remapped in `choco.exe` to Chocolatey's cache location. This can cause unwanted side-effects in your scripts.
-
-# Chocolatey links
-- https://docs.chocolatey.org/en-us/troubleshooting#the-request-was-aborted-could-not-create-ssltls-secure-channel
-- https://docs.chocolatey.org/en-us/troubleshooting#powershell-output-stops
-- https://docs.chocolatey.org/en-us/troubleshooting#package-not-installed.the-package-was-not-found-with-the-sources-listed
-- https://docs.chocolatey.org/en-us/troubleshooting#im-getting-a-403-unauthorized-issue-when-attempting-to-use-the-community-package-repository
