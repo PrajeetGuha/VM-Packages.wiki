@@ -8,7 +8,7 @@ However, the issue driven package creation, can fully streamline the addition of
 * a package pull request gets automatically created, after a maintainer approves it
 * the package gets tested and pushed to the package feed
 
-For more details on how to contribute please see the [Contribution Wiki page](https://github.com/mandiant/VM-Packages/wiki/Contributing).
+For more details on how to contribute please see the other [Wiki pages](https://github.com/mandiant/VM-Packages/wiki/).
 
 # Legal
 To adhere to distribution rights we only use packages that obtain files from the web at runtime and install them. No package in this project is self-contained contains the actual binaries.
