@@ -62,7 +62,7 @@ See [this page](https://docs.chocolatey.org/en-us/information/legal) for Chocola
   ```
   * alternatively, use the `--raw` option to create package template files using placeholder data
 * ensure scripts and package meet code and structure requirements
-  * see the [Wiki](https://github.com/mandiant/VM-Packages/wiki/Contributing)
+  * see the [Wiki](https://github.com/mandiant/VM-Packages/wiki/)
   * lint PowerShell code: `PS scripts/test/lint.ps1` (requires `psscriptanalyzer`, see `lint.ps1` contents)
   * lint all packages `$ python scripts/test/lint.py packages`
 * test package installation
