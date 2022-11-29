@@ -98,7 +98,7 @@ VM-Uninstall $toolName $category
 
 # Best Practices
 ## Error Handling
-Package installers should set their error preferences to `Stop` when possible to ensure Chocolatey is notified of errors and that the packaged failed to install. This should be the first line of an installer (e.g., `chocolateyInstall.ps1`):
+Package installers should set their error preferences to `Stop` when possible to ensure Chocolatey is notified of errors and that the packaged failed to install. This should be the first line of an installer (e.g., `chocolateyinstall.ps1`):
 
 ```PowerShell
 $ErrorActionPreference = 'Stop'
@@ -141,7 +141,7 @@ VM-Assert-Path (Join-Path $toolDir 'x64dbgpy.h')
 ***
 ## Uninstalling is Best Effort
 
-When uninstalling a package we do our best effort to remove everything related to the package. But this is not always possible (at least not in an easy way). Because of that, the uninstall shouldn't fail if any of the steps fail. This should be the first line of an uninstaller (e.g., `chocolateyUninstall.ps1`):
+When uninstalling a package we do our best effort to remove everything related to the package. But this is not always possible (at least not in an easy way). Because of that, the uninstall shouldn't fail if any of the steps fail. This should be the first line of an uninstaller (e.g., `chocolateyuninstall.ps1`):
 
 ```PowerShell
 $ErrorActionPreference = 'Continue'
@@ -159,7 +159,7 @@ The helper function above reads a `.txt` file within the Chocolatey package fold
 
 ***
 ## Common Variable Names
-Below are common variables used throughout most of our `chocolateyInstall.ps1` files. Please reuse these names so each installer file feels and reads similar.
+Below are common variables used throughout most of our `chocolateyinstall.ps1` files. Please reuse these names so each installer file feels and reads similar.
 
 ### `$toolName`
 The name of the tool being installed, normally different from the package name. For example `fakenet-ng.vm` (package name) vs `FakeNet-NG` (tool name).
