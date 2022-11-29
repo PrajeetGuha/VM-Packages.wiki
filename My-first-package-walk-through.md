@@ -10,7 +10,7 @@ However, the issue driven package creation, can fully streamline the addition of
 
 For more details on how to contribute please see the [Contribution Wiki page](https://github.com/mandiant/VM-Packages/wiki/Contributing).
 
-# LEgal
+# Legal
 To adhere to distribution rights we only use packages that obtain files from the web at runtime and install them. No package in this project is self-contained contains the actual binaries.
 See [this page](https://docs.chocolatey.org/en-us/information/legal) for Chocolatey's legal details.
 
