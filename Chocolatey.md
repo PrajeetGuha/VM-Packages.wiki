@@ -6,5 +6,5 @@ FLARE VM uses Chocolatey. Read their documentation at https://docs.chocolatey.or
 
 Packages consist of three main files:
 1. `.nuspec` - package description in XML format
-2. `chocolateyInstall.ps1` - PowerShell script to install a package
-3. `chocolateyUninstall.ps1` - PowerShell script to uninstall a package
+2. `chocolateyinstall.ps1` - PowerShell script to install a package
+3. `chocolateyuninstall.ps1` - PowerShell script to uninstall a package
