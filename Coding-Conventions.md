@@ -23,14 +23,14 @@ $ErrorActionPreference = 'Stop'
 Import-Module vm.common -Force -DisableNameChecking
 
 try {
-  ...YOUR_CODE_HERE...
+    ...YOUR_CODE_HERE...
 } catch {
-  VM-Write-Log-Exception $_
+    VM-Write-Log-Exception $_
 }
 ```
 
 ## ZIP Packages Template
-For executables that are downloaded as a ZIP file from a URL and does not require any special installation steps, use the `VM-Install-From-Zip` function. For example, check the [capa installer](https://github.com/mandiant/VM-packages/blob/main/packages/capa.vm/tools/chocolateyinstall.ps1).
+For executables that are downloaded as a ZIP file from a URL and does not require any special installation steps, use the `VM-Install-From-Zip` function from [vm.common.psm1](https://github.com/mandiant/VM-Packages/blob/main/packages/common.vm/tools/vm.common/vm.common.psm1). For example, check the [capa installer](https://github.com/mandiant/VM-packages/blob/main/packages/capa.vm/tools/chocolateyinstall.ps1).
 
 > NOTE: This assumes there is an executable after unzipping named `$toolName.exe`.
 
@@ -44,7 +44,7 @@ $category = 'CATEGORY-NAME'
 $zipUrl = "ZIP-URL"
 $zipSha256 = "ZIP-SHA265-HASH"
 
-VM-Install-From-Zip $toolName $category $zipUrl $zipSha256
+VM-Install-From-Zip $toolName $category $zipUrl -zipSha256 $zipSha256 -consoleApp $true
 ```
 
 If your ZIP file unzips to a single folder and this folder contains all the tools (this is commonly seen with ZIPs from GitHub), use the flag `-innerFolder $true` as follows:
@@ -59,28 +59,28 @@ $category = 'CATEGORY-NAME'
 $zipUrl = "ZIP-URL"
 $zipSha256 = "ZIP-SHA265-HASH"
 
-VM-Install-From-Zip $toolName $category $zipUrl $zipSha256 -innerFolder $true
+VM-Install-From-Zip $toolName $category $zipUrl -zipSha256 $zipSha256 -innerFolder $true
 ```
 
-If you perform additional instructions before or after VM-Install-From-Zip (you've deviated from the ZIP template), surround all the code after `Import-Module vm.common -Force -DisableNameChecking` in the `try/catch` as seen in the standard template. For instance:
+If you perform additional instructions before or after `VM-Install-From-Zip` (you've deviated from the ZIP template), surround all the code after `Import-Module vm.common -Force -DisableNameChecking` in a `try/catch` as seen in the standard template. For instance:
 
 ```PowerShell
 $ErrorActionPreference = 'Stop'
 Import-Module vm.common -Force -DisableNameChecking
 
 try {
-  $toolName = 'die'
-  $category = 'Utilities'
+    $toolName = 'die'
+    $category = 'Utilities'
 
-  $zipUrl = 'https://github.com/horsicq/DIE-engine/releases/download/3.02/die_win32_portable_3.02.zip'
-  $zipSha256 = '00e01b28e50d32673d59d09f1e33457639a722aabec9f12c832e738e104fdf5b'
-  $zipUrl_64 = 'https://github.com/horsicq/DIE-engine/releases/download/3.02/die_win64_portable_3.02.zip'
-  $zipSha256_64 = '1ffd192e0f8120691e5c2c018c05245c6761d8aa01695807257044c82a676f27'
+    $zipUrl = 'https://github.com/horsicq/DIE-engine/releases/download/3.02/die_win32_portable_3.02.zip'
+    $zipSha256 = '00e01b28e50d32673d59d09f1e33457639a722aabec9f12c832e738e104fdf5b'
+    $zipUrl_64 = 'https://github.com/horsicq/DIE-engine/releases/download/3.02/die_win64_portable_3.02.zip'
+    $zipSha256_64 = '1ffd192e0f8120691e5c2c018c05245c6761d8aa01695807257044c82a676f27'
 
-  $executablePath = (VM-Install-From-Zip $toolName $category $zipUrl $zipSha256 $zipUrl_64 $zipSha256_64 -innerFolder $true)[-1]
-  VM-Add-To-Right-Click-Menu $toolName "detect it easy (DIE)" "`"$executablePath`" `"%1`"" "file"
+    $executablePath = (VM-Install-From-Zip $toolName $category $zipUrl -zipSha256 $zipSha256 -zipUrl_64 $zipUrl_64 -zipSha256_64 $zipSha256_64 -innerFolder $true)[-1]
+    VM-Add-To-Right-Click-Menu $toolName "detect it easy (DIE)" "`"$executablePath`" `"%1`"" "file"
 } catch {
-  VM-Write-Log-Exception $_
+    VM-Write-Log-Exception $_
 }
 ```
 
