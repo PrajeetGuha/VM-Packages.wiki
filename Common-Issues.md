@@ -12,3 +12,10 @@ $sg = Join-Path ${Env:ChocolateyInstall} 'tools\shimgen.exe'
 
 & $sg -o $launcher -p $JavaExe -c "-jar '$JarFilePath'" --gui
 ```
+
+# Chocolatey
+## Troubleshooting Links
+- https://docs.chocolatey.org/en-us/troubleshooting#the-request-was-aborted-could-not-create-ssltls-secure-channel
+- https://docs.chocolatey.org/en-us/troubleshooting#powershell-output-stops
+- https://docs.chocolatey.org/en-us/troubleshooting#package-not-installed.the-package-was-not-found-with-the-sources-listed
+- https://docs.chocolatey.org/en-us/troubleshooting#im-getting-a-403-unauthorized-issue-when-attempting-to-use-the-community-package-repository
