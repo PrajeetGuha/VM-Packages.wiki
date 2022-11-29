@@ -10,13 +10,11 @@ However, the issue driven package creation, can fully streamline the addition of
 
 For more details on how to contribute please see the [Contribution Wiki page](https://github.com/mandiant/VM-Packages/wiki/Contributing).
 
-### Chocolatey
-FLARE VM uses Chocolatey. Read their documentation at https://docs.chocolatey.org/en-us/create/create-packages to learn more about the general package creation process.
-
+# LEgal
 To adhere to distribution rights we only use packages that obtain files from the web at runtime and install them. No package in this project is self-contained contains the actual binaries.
 See [this page](https://docs.chocolatey.org/en-us/information/legal) for Chocolatey's legal details.
 
-## Automatic package pull request via new issue
+# Automatic package pull request via new issue
 * go to [Issues](https://github.com/mandiant/VM-Packages/issues) - [New Issue](https://github.com/mandiant/VM-Packages/issues/new/choose)
 * select the appropriate package type
   * for packages that install another package via dependencies select "NEW METAPACKAGE"
@@ -30,7 +28,7 @@ See [this page](https://docs.chocolatey.org/en-us/information/legal) for Chocola
   * see GitHub's documentation on [Checking out pull requests locally](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/checking-out-pull-requests-locally)
   * depending on your permissions you may have to [create a new pull request](https://docs.github.com/en/articles/creating-a-pull-request) with your new branch 
 
-## Manual package creation using Python template script
+# Manual package creation using Python template script
 * find the appropriate package type
   * see supported options via `$ python scripts/utils/create_package_template.py --type`
   * also see `$python scripts/utils/create_package_template.py -h` for detailed usage information
@@ -75,7 +73,7 @@ See [this page](https://docs.chocolatey.org/en-us/information/legal) for Chocola
 * submit a pull request 
   * lints and test run automatically for each pull request, they must succeed before pull requests can be accepted
 
-## Manual package creation based on existing package
+# Manual package creation based on existing package
 * identify an existing package that's installed similarly to your tool
 * copy package data and modify where appropriate
 * see steps on linting, testing, and submitting above
