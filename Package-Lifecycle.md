@@ -9,7 +9,7 @@ Below is a summary of a package's lifecycle from source code to tool installatio
    - [CommandoVM](https://github.com/mandiant/commando-vm)
    - [ThreatPursuit VM](https://github.com/mandiant/ThreatPursuit-VM)
 4. Installation script downloads built package (aka `.nupkg` file) from MyGet
-   - The installation script contains a list of packages to install (e.g., [packages.json](https://github.com/mandiant/flare-vm/blob/master/flarevm.installer.flare/tools/packages.json))
+   - The installation script contains a list of packages to install
 5. Installation script installs the package which in turn performs the actions below:
    - Package contains a tool's URL link
    - Package downloads and installs tool to the User's system
