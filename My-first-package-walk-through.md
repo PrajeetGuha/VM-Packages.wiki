@@ -45,7 +45,7 @@ See [this page](https://docs.chocolatey.org/en-us/information/legal) for Chocola
     --authors '0xd4d, ElektroKill' \
     --description 'dnSpyEx is ...' \
     --dependency 'dnSpyEx' \
-    --shim_path '%PROGRAMDATA%\chocolatey\bin\dnSpy.exe'
+    --shim_path 'bin\dnSpy.exe'
   ``` 
   * Type `ZIP_EXE`
   ```
