@@ -177,12 +177,22 @@ For example:
 $toolDir = Join-Path ${Env:RAW_TOOLS_DIR} $toolName
 ```
 
-### `$shortcutDir`
-Path to a subdirectory inside the tools shortcuts directory (i.e., `${Env:TOOL_LIST_DIR}`). The subdirectory represents the tool category. Possible values: `Android`, `Debuggers`, `Decompilers`, `Delphi`, `Developer Tools`, `Disassemblers`, `dotNet`, `Flash`, `Forensic`, `Hex Editors`, `Java`, `Javascript`, `Net`, `Office`, `PDF`, `Pentest`, `PowerShell`, `Python`, `Text Editors`, `Utilities`, `VB`, and `Web Application`.
+### `$category`
+The tool category. It needs to be set to a category in [categories.txt](https://github.com/mandiant/VM-Packages/blob/main/categories.txt). 
 For example:
 
 ```PowerShell
-$shortcutDir = Join-Path ${Env:TOOL_LIST_DIR} 'Utilities'
+$category = 'Utilities'
+```
+
+If the package doesn 't create a shortcut in the tools directory (for example if it only installs libraries), then the package needs to be excluded in the `UsesInvalidCategory` linter.
+
+### `$shortcutDir`
+Path to a subdirectory inside the tools shortcuts directory (i.e., `${Env:TOOL_LIST_DIR}`). The subdirectory includes the tool category.
+For example:
+
+```PowerShell
+$shortcutDir = Join-Path ${Env:TOOL_LIST_DIR} $category
 ```
 
 ### `$shortcut`
