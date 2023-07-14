@@ -148,6 +148,15 @@ $ErrorActionPreference = 'Continue'
 ```
 
 ***
+## Updating is Best Effort
+
+Changing a tool of category may cause problems with updates. We discuss the package category when adding a package and we do our best effort to not change categories often and only when it really makes sense. For example:
+- We made a mistake and the category needs to be corrected
+- We have man tools that would qualify for a new category and help making existent categories easier to navigate.
+
+Note also that we are not testing updates, only new installations. Please if updating fails, make a fresh install.
+
+***
 ## ZIP Files Cleanup Previous Files
 If installing the contents of a ZIP file (i.e., using `Install-ChocolateyZipPackage`) preface the installation with the line of code below to assist potential upgrades:
 
