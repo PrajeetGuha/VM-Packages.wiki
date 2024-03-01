@@ -234,7 +234,7 @@ Some tools are command-line tools. The current method to execute command-line to
 Path to the tool's executable file. Generally used as the target of a shortcut and tool's file path added to the PATH.
 * If your tool is a Python script, you should use the path to Python like such:
 ```PowerShell
-$executablePath = (Get-Command python).Source`
+$executablePath = (Get-Command python).Source
 ```
 
 ## `$executableIcon`
