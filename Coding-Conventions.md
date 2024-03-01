@@ -232,6 +232,7 @@ Some tools are command-line tools. The current method to execute command-line to
 
 ## `$executablePath`
 Path to the tool's executable file. Generally used as the target of a shortcut and tool's file path added to the PATH.
+* If your tool is a Python script, you should use the path to Python like such: `$executablePath = (Get-Command python).Source`
 
 ## `$executableIcon`
 Path to the tool's icon. If the tool executable has an icon within its resource section, you can reuse the tool's path (i.e., `$executablePath`).
