@@ -261,6 +261,16 @@ $shortcut = Join-Path $shortcutDir 'capa.lnk'
 Install-ChocolateyShortcut -shortcutFilePath $shortcut -targetPath $executableCmd -Arguments $executableArgs -WorkingDirectory $executableDir -IconLocation $executableIcon
 VM-Assert-Path $shortcut
 ```
+## `$consoleApp`
+This argument is used for programs that are intended to be run as console applications, to include Python programs/scripts as well.
+* Python files require this so that the shortcut will be able to execute the python file via `$arguments.
+
+For example:
+``` Powershell
+$executablePath = (Get-Command python).Source
+$arguments = "$toolName -h"
+VM-Install-Shortcut $toolName $category $executablePath -consoleApp $true -arguments $arguments
+```
 
 # Path Passing
 When using a file path variable as an argument to an external program, properly quote the path so that it will work correctly even if it has spaces in the path.
