@@ -49,7 +49,7 @@ The `id` should have the following format: `toolName.vm`
 
 ### version
 #### Non-metapackages
-For packages that install tools via URLs and use three or fewer version segments, use the tool's version string. For tools that use four version segments, use the tool's version segments one through three and the current date in the format `0.0.0.YYYYMMDD` for the fourth segment.
+For packages that install tools via URLs and use three or fewer version segments, use the tool's version string. For tools that use four version segments, use the tool's version segments one through three and the current date in the format `YYYYMMDD` for the fourth segment.
 
 For example:
 ```
