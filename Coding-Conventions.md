@@ -163,3 +163,8 @@ $executableCmd = Join-Path ${Env:WinDir} "system32\cmd.exe" -Resolve
 ### `$executableDir`
 Working directory to execute the tool from.
 
+
+# Digital Signature Verification vs Checksum Comparison
+Packages are checked against the SHA256 checksum of the tool that is downloaded from the source of the tool creator. The first checksum must be supplied manually by the tool package creator. This checksum is updated automatically when if a tool is detected to have an update via the package update script.
+
+Digital Signatures should only be used as an alternative when the source of the tool is a verified highly trusted entity (Google/Microsoft for example) and preferably only in the case when a checksum verification cannot be used.
