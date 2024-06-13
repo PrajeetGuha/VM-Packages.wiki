@@ -10,6 +10,7 @@
   * [ZIP Files Cleanup](Coding-Conventions#zip-files-cleanup)
   * [Small Pull Requests](Coding-Conventions#small-pull-requests)
   * [Common Variable Names](Coding-Conventions#common-variable-names)
+  * [Digital Signature Verification vs Checksum Comparison](Coding-Conventions#digital-signature-verification-vs-checksum-comparison)
 * **[[My first package walk through]]**
 * **[[Testing]]**
   * [Continuous Integration (CI) Testing](Testing#continuous-integration-ci-testing)
