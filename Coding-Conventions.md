@@ -164,6 +164,6 @@ Working directory to execute the tool from.
 
 
 # Digital Signature Verification vs Checksum Comparison
-Packages are checked against the SHA256 checksum of the tool that is downloaded from the source of the tool creator. The first checksum must be supplied manually by the tool package creator. This checksum is updated automatically when if a tool is detected to have an update via the package update script.
+Downloaded tools are checked against a hardcoded SHA256 checksum to verify the tool hasn't changed. This checksum is updated when the tool URL is updated. For some packages (like the ones that use GH releases) the update happens automatically running the [`update_package.py` script](https://github.com/mandiant/VM-Packages/blob/main/scripts/utils/update_package.py).
 
-Digital Signatures should only be used as an alternative when the source of the tool is a verified highly trusted entity (Google/Microsoft for example) and preferably only in the case when a checksum verification cannot be used.
+Digital Signatures should only be used as an alternative when the source of the tool is a verified highly trusted entity (Google/Microsoft for example) and only in the case when a checksum verification cannot be used (for example if the download URL does not include the version and frequent updates break the hash often).
