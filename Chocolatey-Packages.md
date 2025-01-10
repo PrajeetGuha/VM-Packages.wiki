@@ -39,7 +39,7 @@ Because of that, the `.nuspec` file must only contain the fields below:
 <?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
-    <id>application-name.vm</id>
+    <id>tool-name.vm</id>
     <version>0.0.0</version>
     <description>short description</description>
     <authors>Author1, Author2</authors>
@@ -52,7 +52,7 @@ Because of that, the `.nuspec` file must only contain the fields below:
 
 ## Fields
 ### id
-The `id` should have the following format: `toolName.vm`
+The `id` is the tool name (usually the file name with the `.exe`) lowercased and with the following format: `toolname.vm` or `tool-name.vm`. The `id` must be identical to the tool directory name.
 
 ### version
 #### Non-metapackages
