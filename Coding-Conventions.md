@@ -3,7 +3,7 @@ All packages should depend on the package `common.vm` and import its module `vm.
 
 > Import-Module vm.common -Force -DisableNameChecking
 
-[vm.common/vm.common.psm1](https://github.com/mandiant/VM-packages/blob/main/packages/common.vm/tools/vm.common/vm.common.psm1) defines functions that start with `VM-` to reuse code among packages and make package creation easier. The `VM-` functions muss be used when possible. Other code structure and variables names should be kept similar to the one in the existent `VM-` functions and packages.
+[vm.common/vm.common.psm1](https://github.com/mandiant/VM-packages/blob/main/packages/common.vm/tools/vm.common/vm.common.psm1) defines functions that start with `VM-` to reuse code among packages and make package creation easier. The `VM-` helper functions muss be used when possible. Other code structure and variables names should be kept similar to the one in the existent `VM-` functions and packages.
 
 # Script to Generate Packages
 
