@@ -90,8 +90,7 @@ Note we check for version mitmatches daily and document the results in the [[MyG
 Below are common variables used throughout most of our `chocolateyinstall.ps1` files. Please reuse these names so each installer file feels and reads similar.
 
 ## `$toolName`
-The name of the tool being installed (usually the file name with the `.exe`), normally different from the package name. For example `fakenet-ng.vm` (package name) vs `FakeNet-NG` (tool name).
-For example:
+The name of the tool being installed (usually the file name with the `.exe`). For example:
 
 ```PowerShell
 $toolName = 'FakeNet-NG'
