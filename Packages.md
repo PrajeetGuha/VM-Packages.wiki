@@ -436,6 +436,7 @@
 | ida.plugin.ifl.vm | Interactive Functions List IDA Pro plugin. |
 | ida.plugin.lighthouse.vm | A powerful coverage explorer. |
 | ida.plugin.sigmaker.vm | Signature Maker Plugin for IDA Pro 8.3. |
+| ida.plugin.xray.vm | Hexrays decompiler plugin that colorizes and filters the decompiler's output based on regular expressions |
 | ida.plugin.xrefer.vm | Custom navigation interface within IDA. |
 | installer.vm | Generic installer for custom virtual machines. |
 | libraries.python3.vm | Metapackage to install common Python libraries |
