@@ -317,6 +317,8 @@
 
 | Package | Description |
 |---|---|
+| pycdas.vm | Python byte-code disassembler |
+| pycdc.vm | Python decompiler |
 | unpyc3.vm | A decompiler for Python 3.7+. |
 
 
