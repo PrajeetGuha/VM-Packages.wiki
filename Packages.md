@@ -59,7 +59,8 @@
 |---|---|
 | cutter.vm | Cutter is a FOSS dissassembler/decompiler |
 | ghidra.vm | A software reverse engineering (SRE) suite of tools developed by NSA's Research Directorate in support of the Cybersecurity mission. |
-| idafree.vm | Free version of IDA, a powerful Interactive DisAssembler and debugger |
+| idafree.vm | Free version of IDA Pro, a powerful Interactive DisAssembler and debugger. |
+| idapro.vm | IDA Pro 9 is an interactive DisAssembler and debugger. The installation requires an IDA Pro installer `ida-pro_9*.exe` (and optionally a license file) in the Desktop. Get your installer from https://hex-rays.com/ida-pro. |
 
 
 ## Documents
@@ -319,6 +320,7 @@
 |---|---|
 | pycdas.vm | Python byte-code disassembler |
 | pycdc.vm | Python decompiler |
+| uncompyle6.vm | A decompiler for Python 1.0-3.8. |
 | unpyc3.vm | A decompiler for Python 3.7+. |
 
 
@@ -384,6 +386,7 @@
 | pdbresym.vm | Download PDBs |
 | pma-labs.vm | Binaries for the book Practical Malware Analysis |
 | procdot.vm | Creates visual graphs from procmon output |
+| rat-king-parser.vm | multi-family RAT config parser/extractor |
 | resourcehacker.vm | Resource Hacker is a resource editor for 32bit and 64bit Windows applications. |
 | rpcview.vm | RpcView is an open-source tool to explore and decompile all RPC functionalities present on a Microsoft system |
 | sqlitebrowser.vm | Open source tool to create, design, and edit database files compatible with SQLite. |
@@ -428,6 +431,7 @@
 | debloat.vm | Debloat and performance configurations for Windows OS |
 | dokan.vm | Dokan simplifies the creation of custom file systems on Windows without the complexity of developing kernel-level drivers, offering an accessible solution for file system development, similar to FUSE on Linux. |
 | dotnet-6.vm | Metapackage for .NET6 to ensure all packages use the same version. |
+| dotnet-8.vm | Metapackage for .NET8 to ensure all packages use the same version. |
 | googlechrome.vm | Chrome is a popular web browser. |
 | ida.plugin.capa.vm | capa explorer is an IDAPython plugin that integrates capa with IDA Pro. |
 | ida.plugin.comida.vm | IDA Plugin that help analyzing modules using COM. |
