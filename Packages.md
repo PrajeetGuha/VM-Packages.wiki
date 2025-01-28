@@ -439,6 +439,7 @@
 | ida.plugin.diaphora.vm | Diaphora is a program diffing IDA plugin. |
 | ida.plugin.flare.vm | IDA Pro plugins used by the FLARE team. |
 | ida.plugin.hashdb.vm | Malware string hash lookup plugin for IDA Pro |
+| ida.plugin.hrtng.vm | IDA Pro plugin with features such as decryption, automation, deobfuscation, patching, lib code recognition and pseudocode transformations. |
 | ida.plugin.ifl.vm | Interactive Functions List IDA Pro plugin. |
 | ida.plugin.lighthouse.vm | A powerful coverage explorer. |
 | ida.plugin.sigmaker.vm | Signature Maker Plugin for IDA Pro 8.3. |
