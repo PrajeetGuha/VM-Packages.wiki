@@ -1,11 +1,15 @@
 # Continuous Integration (CI) Testing
-In every pull request (PR), the  [`ci.yml`](https://github.com/Ana06/VM-Packages/blob/main/.github/workflows/ci.yml) GitHub workflow runs the following tests:
+In every pull request (PR), the  [`ci.yml`](https://github.com/Ana06/VM-Packages/blob/main/.github/workflows/ci.yml) GitHub (GH) workflow runs the following tests:
 - **Linting** - To ensure new scripts and packages meet our code and structure requirements we run two linters:
   - The PowerShell script [`scripts\test\lint.ps1`](https://github.com/mandiant/VM-Packages/blob/main/scripts/test/lint.ps1), which runs [PSScriptAnalyzer](https://github.com/PowerShell/PSScriptAnalyzer), a static code checker for PowerShell.
   - The Python script [`scripts\test\lint.py`](https://github.com/mandiant/VM-Packages/blob/main/scripts/test/lint.ps1) which checks that some of our [coding conventions](Coding-Conventions) are followed.
 - **Package installation** - To ensure packages install successfully we run the PowerShell script `scripts/test/test_install.ps1` which uses `choco install` to install all modified packages.
 
-The tests need to succeed to merge the PR. Once the PR is merged, the  [`ci.yml`](https://github.com/Ana06/VM-Packages/blob/main/.github/workflows/ci.yml) GitHub workflow automatically pushes the packages to the [MyGet `vm-packages` packages feed](https://www.myget.org/feed/Packages/vm-packages). This means they're immediately available to be installed in everyone's VM. 
+The tests need to succeed to merge the PR. Once the PR is merged, the  [`ci.yml`](https://github.com/Ana06/VM-Packages/blob/main/.github/workflows/ci.yml) GitHub workflow automatically publishes the packages to the [MyGet `vm-packages` packages feed](https://www.myget.org/feed/Packages/vm-packages). This means they're immediately available to be installed in everyone's VM.
+
+If a package breaks between the CI run and the merge of the PR (for example if the installer hashes changes), all the packages in the PR won't be pushed to MyGet. To prevent this issue, ensure that the CI has run recently, specially if the PR includes many package changes. When you modify a big number of packages (> 20), you may want to consider to split the PR in several smaller PRs, so that if there are issues, less packages are affected.
+
+To detect issues publishing packages to MyGet, we run the [`compare_myget.yml`](https://github.com/mandiant/VM-Packages/blob/main/.github/workflows/compare_myget.yml) GH workflow daily to generate the [_MyGet Version Mismatches_ Wiki page](https://github.com/mandiant/VM-Packages/wiki/MyGet-Version-Mismatches). We also test the package installation daily using the [`daily.yml`](https://github.com/mandiant/VM-Packages/blob/main/.github/workflows/daily.yml) GH workflow, that generates the [_Daily Failures_ Wiki page](https://github.com/mandiant/VM-Packages/wiki/Daily-Failures).
 
 # Local testing
 
