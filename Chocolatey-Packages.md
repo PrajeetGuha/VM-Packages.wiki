@@ -33,6 +33,7 @@ Because of that, the `.nuspec` file must only contain the fields below:
 - [description](#description)
 - [authors](#authors)
 - [dependencies](#dependencies)
+- [tags](#category)
 
 ## Template
 ```
@@ -46,6 +47,7 @@ Because of that, the `.nuspec` file must only contain the fields below:
     <dependencies>
       <dependency id="common.vm" />
     </dependencies>
+    <tags>category from categories.txt</tags>
   </metadata>
 </package>
 ```
@@ -91,8 +93,6 @@ Authors of the software comma separated.
 <dependency id="common.vm" version="0.0.0.20240607" />
 ```
 
-
-
 In general, fix dependencies to avoid that an update breaks the package. For example, the following syntax requires the exact version`0.0.0.20240607` of `notepadplusplus`:
 
 ```
@@ -110,3 +110,6 @@ For some dependencies that get updated often without improving the tool function
 
 See [NuGet version ranges documentation](https://learn.microsoft.com/en-us/nuget/concepts/package-versioning?tabs=semver20sort#version-ranges) for more information.
 
+
+### category
+A valid category must be included between `<tags>` and `</tags>`. This must be a valid category from the list [categories.txt](https://raw.githubusercontent.com/mandiant/VM-Packages/refs/heads/main/categories.txt)
