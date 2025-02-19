@@ -47,7 +47,7 @@ Because of that, the `.nuspec` file must only contain the fields below:
     <dependencies>
       <dependency id="common.vm" />
     </dependencies>
-    <tags>category from categories.txt</tags>
+    <tags>category</tags>
   </metadata>
 </package>
 ```
@@ -111,5 +111,8 @@ For some dependencies that get updated often without improving the tool function
 See [NuGet version ranges documentation](https://learn.microsoft.com/en-us/nuget/concepts/package-versioning?tabs=semver20sort#version-ranges) for more information.
 
 
-### category
-A valid category must be included between `<tags>` and `</tags>`. This must be a valid category from the list [categories.txt](https://raw.githubusercontent.com/mandiant/VM-Packages/refs/heads/main/categories.txt)
+### tags
+Tool category, which must be a valid category from [categories.txt](https://raw.githubusercontent.com/mandiant/VM-Packages/refs/heads/main/categories.txt). Example:
+```
+<tags>Disassemblers</tags>
+```
