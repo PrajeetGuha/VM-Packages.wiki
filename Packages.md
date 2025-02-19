@@ -2,8 +2,6 @@
 
 | Package | Description |
 |---|---|
-| c3.vm | C3 (Custom Command and Control) is a tool that allows Red Teams to rapidly develop and utilise esoteric command and control channels (C2). It's a framework that extends other red team tooling, such as the commercial Cobalt Strike (CS) product via ExternalC2. |
-| covenant.vm | Covenant is a .NET command and control framework that aims to highlight the attack surface of .NET, make the use of offensive .NET tradecraft easier, and serve as a collaborative command and control platform for red teamers. |
 | merlin.vm | Merlin is a cross-platform post-exploitation Command and Control server and agent written in Go. |
 | metasploit.vm | A computer security project that provides information about security vulnerabilities, aids in penetration testing, and IDS signature development. |
 | sliver.vm | Sliver is an open source cross-platform adversary emulation/red team framework. |
@@ -14,14 +12,6 @@
 
 | Package | Description |
 |---|---|
-| adconnectdump.vm | This toolkit offers several ways to extract and decrypt stored Azure AD and Active Directory credentials from Azure AD Connect servers. |
-| asreproast.vm | Project that retrieves crackable hashes from KRB5 AS-REP responses for users without kerberoast preauthentication enabled. |
-| credninja.vm | This tool will tell you if the credentials you dumped are valid on the domain, and if you have local administrator access to a host. |
-| dumpert.vm | This tool demonstrates the use of direct System Calls and API unhooking and combines these techniques in a proof of concept code which can be used to create a LSASS memory dump using Cobalt Strike. |
-| getlapspasswords.vm | PowerShell function to pull the local admin passwords from LDAP, stored there by LAPS. |
-| hashcat.vm | Hashcat is a fast password recovery utility. |
-| internal-monologue.vm | Internal Monologue Attack: Retrieving NTLM Hashes without Touching LSASS |
-| inveigh.vm | Inveigh is a cross-platform .NET IPv4/IPv6 machine-in-the-middle tool for penetration testers. |
 | keethief.vm | Allows for the extraction of KeePass 2.X key material from memory, as well as the backdooring and enumeration of the KeePass trigger system. |
 | kerbrute.vm | A tool to quickly bruteforce and enumerate valid Active Directory accounts through Kerberos Pre-Authentication |
 | mailsniper.vm | MailSniper is a penetration testing tool for searching through email in a Microsoft Exchange environment for specific terms and performing password spraying. |
@@ -46,30 +36,10 @@
 | x64dbg.vm | An open-source x64/x32 debugger for Windows. |
 
 
-## Delphi
-
-| Package | Description |
-|---|---|
-| idr.vm | Interactive Delphi Reconstructor |
-
-
-## Disassemblers
-
-| Package | Description |
-|---|---|
-| cutter.vm | Cutter is a FOSS dissassembler/decompiler |
-| ghidra.vm | A software reverse engineering (SRE) suite of tools developed by NSA's Research Directorate in support of the Cybersecurity mission. |
-| idafree.vm | Free version of IDA Pro, a powerful Interactive DisAssembler and debugger. |
-| idapro.vm | IDA Pro 9 is an interactive DisAssembler and debugger. The installation requires an IDA Pro installer `ida-pro_9*.exe` (and optionally a license file) in the Desktop. Get your installer from https://hex-rays.com/ida-pro. |
-
-
 ## Documents
 
 | Package | Description |
 |---|---|
-| didier-stevens-beta.vm | Beta versions of Didier Stevens's software |
-| didier-stevens-suite.vm | Tools collection by Didier Stevens |
-| ezviewer.vm | Standalone, zero dependency viewer for .doc, .docx, .xls, .xlsx, .txt, .log, .rtf, .otd, .htm, .html, .mht, .csv, and .pdf. Any non-supported files are shown in a hex editor (with data interpreter!) |
 | microsoft-office.vm | Microsoft Office ProPlus2024Retail. |
 | offvis.vm | The Microsoft Office Visualization Tool (OffVis) is a tool from Microsoft that helps understanding the Microsoft Office binary file format in order to deconstruct .doc-, .xls- and .ppt-based targeted attacks. |
 | onenoteanalyzer.vm | A C# based tool for analyzing malicious OneNote documents. |
@@ -80,14 +50,6 @@
 
 | Package | Description |
 |---|---|
-| codetrack.vm | A free .NET Performance Profile and Execution Analyzer |
-| de4dot-cex.vm | A de4dot fork with full support for vanilla ConfuserEx |
-| dnlib.vm | .NET module/assembly reader/writer library |
-| dnspyex.vm | dnSpyEx is a unofficial continuation of the dnSpy project which is a debugger and .NET assembly editor. You can use it to edit and debug assemblies even if you don't have any source code available. |
-| dotdumper.vm | An automatic unpacker and logger for DotNet Framework targeting files |
-| extreme_dumper.vm | .NET Assembly Dumper from memory of processes. |
-| garbageman.vm | A set of tools designed for .NET heap analysis. |
-| ilspy.vm | The open-source .NET assembly browser and decompiler. |
 | net-reactor-slayer.vm | NETReactorSlayer is an open source (GPLv3) deobfuscator and unpacker for Eziriz .NET Reactor. |
 | psnotify.vm | A POC tool to fight .NET anti-dumping tricks. |
 | rundotnetdll.vm | A simple utility to list all methods of a given .NET Assembly and to invoke them. |
@@ -98,7 +60,6 @@
 
 | Package | Description |
 |---|---|
-| certify.vm | Certify is a C# tool to enumerate and abuse misconfigurations in Active Directory Certificate Services (AD CS). |
 | microburst.vm | MicroBurst includes functions and scripts that support Azure Services discovery, weak configuration auditing, and post exploitation actions such as credential dumping. |
 | petitpotam.vm | PoC tool to coerce Windows hosts to authenticate to other machines via MS-EFSRPC EfsRpcOpenFileRaw or other functions |
 | powermad.vm | Powermad includes a set of functions for exploiting ms-DS-MachineAccountQuota without attaching an actual system to AD |
@@ -117,15 +78,6 @@
 
 | Package | Description |
 |---|---|
-| bindiff.vm | A comparison tool for binary files that assists in quickly finding differences and similarities in disassembled code |
-| die.vm | Detect It Easy, or abbreviated "DIE" is a program for determining types of files. |
-| exeinfope.vm | Displays metadata for a variety of file types and identifies many executable packers |
-| exiftool.vm | A tool for reeding and writing file metadata |
-| file.vm | A Windows port of the Linux `file` utility for checking header magics |
-| floss.vm | FLOSS uses advanced static analysis techniques to automatically deobfuscate strings from malware binaries. You can use it just like strings.exe to enhance basic static analysis of unknown binaries. |
-| goresym.vm | Go symbol recovery tool |
-| hasher.vm | Hash all the things |
-| hashmyfiles.vm | HashMyFiles is small utility that allows you to calculate the MD5 and SHA1 hashes of one or more files in your system. You can easily copy the MD5/SHA1 hashes list into the clipboard, or save them into text/html/xml file. |
 | magika.vm | Magika is an AI powered file type detection tool that uses deep learning to provide accurate detection. |
 
 
@@ -133,19 +85,7 @@
 
 | Package | Description |
 |---|---|
-| aleapp.vm | Android Logs Events And Protobuf Parser. |
-| amcacheparser.vm | Amcache.hve parser with lots of extra features. Handles locked files |
-| appcompatcacheparser.vm | AppCompatCache aka ShimCache parser. Handles locked files |
-| arsenalimagemounter.vm | Mounts the contents of disk images as complete disks in Windows. |
-| autopsy.vm | Autopsy is a graphical interface to The Sleuth Kit and other open source digital forensics tools. |
-| chainsaw.vm | Chainsaw provides a powerful 'first-response' capability to quickly identify threats within Windows forensic artefacts such as Event Logs and the MFT file. |
 | dcode.vm | Utility for converting data found on desktop and mobile devices into human-readable timestamps. |
-| event-log-explorer.vm | Software solution for viewing, analyzing and monitoring events recorded in Microsoft Windows event logs. |
-| evtxecmd.vm | Event log (evtx) parser with standardized CSV, XML, and json output! Custom maps, locked file support, and more! |
-| ftk-imager.vm | The tool provides full disk imaging capabilities, mount images, preview data from forensic images, and seamlessly export files in common forensic formats, with an option for RAM capture. |
-| hayabusa.vm | Windows event log fast forensics timeline generator and threat hunting tool |
-| jlecmd.vm | Jump List parser |
-| jumplist_explorer.vm | GUI based Jump List viewer |
 | kernel-ost-viewer.vm | Facilitates efficient OST file recovery with features such as advanced message search, snapshot management and diverse file format saving. |
 | kernel-outlook-pst-viewer.vm | Standalone platform for opening PST files without installing MS Outlook. |
 | lecmd.vm | Parse lnk files |
@@ -171,32 +111,10 @@
 | yara.vm | The pattern matching swiss knife |
 
 
-## Hex Editors
-
-| Package | Description |
-|---|---|
-| 010editor.vm | Professional text and hex editor with Binary Templates technology. |
-| hxd.vm | Freeware hex editor |
-| imhex.vm | A Hex Editor for Reverse Engineers, Programmers and people who value their retinas when working at 3 AM. |
-
-
-## InnoSetup
-
-| Package | Description |
-|---|---|
-| ifpstools.vm | IFPSTools.NET: tools for working with RemObject PascalScript compiled bytecode files |
-| innoextract.vm | A tool to extract Inno Setup installers. |
-| innounp.vm | Unpacker for Inno Setup installers. |
-| isd.vm | Inno Setup Decompiler |
-
-
 ## Java & Android
 
 | Package | Description |
 |---|---|
-| apktool.vm | A tool for reverse engineering 3rd party, closed, binary Android apps. |
-| bytecodeviewer.vm | A lightweight user-friendly Java/Android Bytecode Viewer, Decompiler and more. |
-| dex2jar.vm | Tools to work with android .dex and java .class files. |
 | recaf.vm | java bytecode editor |
 
 
@@ -204,8 +122,6 @@
 
 | Package | Description |
 |---|---|
-| js-beautify.vm | JavaScript beautifier and deobfuscator. |
-| js-deobfuscator.vm | Deobfuscator to remove common JS obfuscation techniques. |
 | malware-jail.vm | Sandbox for semi-automatic Javascript malware analysis, deobfuscation and payload extraction. |
 | obfuscator-io-deobfuscator.vm | A deobfuscator for scripts obfuscated by Obfuscator.io |
 
@@ -221,7 +137,6 @@
 
 | Package | Description |
 |---|---|
-| hollowshunter.vm | Scans all running processes. Recognizes and dumps a variety of potentially malicious implants (replaced/implanted PEs, shellcodes, hooks, in-memory patches). |
 | pesieve.vm | pe-sieve recognizes and dumps variety of implants within the scanned process. |
 | processdump.vm | Process Dump is a Windows reverse-engineering command-line tool to dump malware memory components back to disk for analysis. |
 
@@ -230,9 +145,6 @@
 
 | Package | Description |
 |---|---|
-| fakenet-ng.vm | FakeNet-NG is a dynamic network analysis tool. |
-| fiddler.vm | Intercepts, decrypts, and analyzes HTTPS traffic |
-| internet_detector.vm | Tool that changes the background and a taskbar icon if it detects internet connectivity |
 | netcat.vm | Netcat is a networking utility for reading from and writing to network connections using TCP or UDP. |
 | networkminer.vm | NetworkMiner is an open source Network Forensic Analysis Tool for Windows, but also works in Linux or Mac OS X. NetworkMiner can be used as a passive network sniffer in order to detect operating systems, sessions, hostnames, open ports etc. without putting any traffic on the network. NetworkMiner can also parse PCAP files for off-line analysis and to reassemble transmitted files and certificates from PCAP files. |
 | nmap.vm | Port scanning utility and nc replacement with extended features |
@@ -249,7 +161,6 @@
 
 | Package | Description |
 |---|---|
-| autoit-ripper.vm | Extracts compiled AutoIt scripts from PE executables. |
 | pkg-unpacker.vm | Unpacker for pkg applications. |
 | uniextract2.vm | Universal Extractor 2 is an unofficial updated and extended version of the original UniExtract by Jared Breland. |
 | upx.vm | UPX is a free, secure, portable, extendable, high-performance executable packer for several executable formats. |
@@ -259,13 +170,6 @@
 
 | Package | Description |
 |---|---|
-| badassmacros.vm | Proof of Concept tool to generate malicious macros leveraging techniques like VBA Purging and Shellcode Obfuscation to evade AV engines. |
-| confuserex.vm | ConfuserEx is a open-source protector for .NET applications. It is the successor of Confuser project. |
-| dotnettojscript.vm | A tool to generate a JScript which bootstraps an arbitrary .NET Assembly and class. |
-| evilclippy.vm | A cross-platform assistant for creating malicious MS Office documents. Can hide VBA macros, stomp VBA code (via P-Code) and confuse macro analysis tools. |
-| gadgettojscript.vm | A tool for generating .NET serialized gadgets that can trigger .NET assembly load/execution when deserialized using BinaryFormatter from JS/VBS/VBA scripts. |
-| invokedosfuscation.vm | Invoke-DOSfuscation is a PowerShell v2.0+ compatible cmd.exe command obfuscation framework. |
-| invokeobfuscation.vm | Invoke-Obfuscation is a PowerShell v2.0+ compatible PowerShell command and script obfuscator. |
 | stracciatella.vm | Powershell runspace from within C# (aka SharpPick technique) with AMSI, ETW and Script Block Logging disabled. |
 | syswhispers2.vm | SysWhispers helps with evasion by generating header/ASM files implants can use to make direct system calls. |
 | syswhispers3.vm | SysWhispers helps with evasion by generating header/ASM files implants can use to make direct system calls. |
@@ -276,9 +180,6 @@
 
 | Package | Description |
 |---|---|
-| dependencywalker.vm | Scans PE files and builds a hierarchical tree diagram of all dependent modules |
-| dll-to-exe.vm | Converts a DLL into a ready-to-use EXE |
-| explorersuite.vm | A suite of tools including CFF Explorer and a process viewer. |
 | pe_unmapper.vm | Small tool to convert beteween the PE alignments (raw and virtual) |
 | peanatomist.vm | PE Analysis tool providing detailed information |
 | pebear.vm | Delivers fast and flexible "first view" for malware analysts |
@@ -287,21 +188,10 @@
 | setdllcharacteristics.vm | A CLI tool for manipulating ASLR, DEP, and check signature flags of PE files |
 
 
-## Privilege Escalation
-
-| Package | Description |
-|---|---|
-| juicypotato.vm | Local Privilege Escalation tool that abuses the SeImpersonatePrivilege to go from a Windows Service Account to NT AUTHORITY\SYSTEM |
-
-
 ## Productivity Tools
 
 | Package | Description |
 |---|---|
-| 7zip.vm | 7-zip build with nsis script decompiling |
-| cmder.vm | Metapackage for cmder |
-| cygwin.vm | Wrapper for cygwin and useful cygwin packages |
-| ipython.vm | A powerful interactive Python shell |
 | nasm.vm | Netwide Assembler |
 | notepadplusplus.vm | Wrapper for Notepad++ |
 | tor-browser.vm | The Tor software protects you by bouncing your communications around a distributed network of relays run by volunteers all around the world. |
@@ -328,13 +218,6 @@
 
 | Package | Description |
 |---|---|
-| azurehound.vm | AzureHound is the BloodHound data collector for Microsoft Azure. |
-| bloodhound-custom-queries.vm | Custom Query list for the Bloodhound GUI based off my cheatsheet |
-| bloodhound.vm | BloodHound uses graph theory to reveal the hidden and often unintended relationships within an Active Directory environment. |
-| egress-assess.vm | Egress-Assess is a tool used to test egress data detection capabilities. |
-| gobuster.vm | Directory/file and DNS busting tool written in Go |
-| gowitness.vm | Website screenshot utility written in Golang, that uses Chrome Headless to generate screenshots of web interfaces using the command line, with a handy report viewer to process results. |
-| group3r.vm | Group3r is a tool for pentesters and red teamers to rapidly enumerate relevant settings in AD Group Policy, and to identify exploitable misconfigurations. |
 | ldapnomnom.vm | Anonymously bruteforce Active Directory usernames from Domain Controllers by abusing LDAP Ping requests (cLDAP) |
 | mfasweep.vm | MFASweep is a PowerShell script that attempts to log in to various Microsoft services using a provided set of credentials and will attempt to identify if MFA is enabled. |
 | netgpppassword.vm | .NET/C# implementation of Get-GPPPassword. Retrieves the plaintext password and other information for accounts pushed through Group Policy Preferences. |
@@ -364,8 +247,6 @@
 
 | Package | Description |
 |---|---|
-| blobrunner.vm | BlobRunner is a simple tool to quickly debug shellcode extracted during malware analysis. |
-| blobrunner64.vm | BlobRunner is a simple tool to quickly debug shellcode extracted during malware analysis. |
 | scdbg.vm | scdbg is an emulation based shellcode API logger and debugger |
 | sclauncher.vm | A small program to load 32-bit shellcode and allow for execution or debugging. Can also output PE files from shellcode. |
 | sclauncher64.vm | A small program to load 64-bit shellcode and allow for execution or debugging. Can also output PE files from shellcode. |
@@ -376,12 +257,6 @@
 
 | Package | Description |
 |---|---|
-| apimonitor.vm | API Monitor lets you monitor and control API calls made by applications and services. |
-| bstrings.vm | Find them strings yo. Built in regex patterns. Handles locked files |
-| capa-explorer-web.vm | Web interface for exploring and understanding capa results |
-| capa.vm | capa detects capabilities in executable files. You run it against a PE file or shellcode and it tells you what it thinks the program can do. |
-| cryptotester.vm | Utility tool for performing cryptanalysis with a focus on ransomware cryptography |
-| cyberchef.vm | The Cyber Swiss Army Knife - a web app for encryption, encoding, compression, data analysis, and more. |
 | map.vm | Handful of small utility type applications useful for analyzing malicious code. |
 | pdbresym.vm | Download PDBs |
 | pma-labs.vm | Binaries for the book Practical Malware Analysis |
@@ -404,18 +279,10 @@
 | vbdec.vm | VBDec works as a VB6 disassembler, PCode debugger, structure viewer for all vb6 executables, and can generate IDA scripts to integrate structures and named function offsets. |
 
 
-## Web Application
-
-| Package | Description |
-|---|---|
-| burp-free.vm | Burp Suite Community Edition is PortSwigger's free integrated platform for performing security testing of web applications. |
-
-
 ## Wordlists
 
 | Package | Description |
 |---|---|
-| fuzzdb.vm | FuzzDB is the most comprehensive open dictionary of fault injection patterns, predictable resource locations, and regex for matching server responses. |
 | payloadsallthethings.vm | A list of useful payloads and bypasses for Web Application Security. |
 | seclists.vm | SecLists is the security tester's companion. It's a collection of multiple types of lists used during security assessments, collected in one place. |
 | statistically-likely-usernames.vm | This resource contains wordlists for creating statistically likely usernames for use in username-enumeration, simulated password-attacks and other security testing tasks. |
@@ -425,13 +292,90 @@
 
 | Package | Description |
 |---|---|
+| 010editor.vm | Professional text and hex editor with Binary Templates technology. |
+| 7zip.vm | 7-zip build with nsis script decompiling |
+| adconnectdump.vm | This toolkit offers several ways to extract and decrypt stored Azure AD and Active Directory credentials from Azure AD Connect servers. |
+| aleapp.vm | Android Logs Events And Protobuf Parser. |
+| amcacheparser.vm | Amcache.hve parser with lots of extra features. Handles locked files |
+| apimonitor.vm | API Monitor lets you monitor and control API calls made by applications and services. |
+| apktool.vm | A tool for reverse engineering 3rd party, closed, binary Android apps. |
+| appcompatcacheparser.vm | AppCompatCache aka ShimCache parser. Handles locked files |
+| arsenalimagemounter.vm | Mounts the contents of disk images as complete disks in Windows. |
+| asreproast.vm | Project that retrieves crackable hashes from KRB5 AS-REP responses for users without kerberoast preauthentication enabled. |
+| autoit-ripper.vm | Extracts compiled AutoIt scripts from PE executables. |
+| autopsy.vm | Autopsy is a graphical interface to The Sleuth Kit and other open source digital forensics tools. |
+| azurehound.vm | AzureHound is the BloodHound data collector for Microsoft Azure. |
+| badassmacros.vm | Proof of Concept tool to generate malicious macros leveraging techniques like VBA Purging and Shellcode Obfuscation to evade AV engines. |
+| bindiff.vm | A comparison tool for binary files that assists in quickly finding differences and similarities in disassembled code |
+| blobrunner.vm | BlobRunner is a simple tool to quickly debug shellcode extracted during malware analysis. |
+| blobrunner64.vm | BlobRunner is a simple tool to quickly debug shellcode extracted during malware analysis. |
+| bloodhound-custom-queries.vm | Custom Query list for the Bloodhound GUI based off my cheatsheet |
+| bloodhound.vm | BloodHound uses graph theory to reveal the hidden and often unintended relationships within an Active Directory environment. |
+| bstrings.vm | Find them strings yo. Built in regex patterns. Handles locked files |
+| burp-free.vm | Burp Suite Community Edition is PortSwigger's free integrated platform for performing security testing of web applications. |
+| bytecodeviewer.vm | A lightweight user-friendly Java/Android Bytecode Viewer, Decompiler and more. |
+| c3.vm | C3 (Custom Command and Control) is a tool that allows Red Teams to rapidly develop and utilise esoteric command and control channels (C2). It's a framework that extends other red team tooling, such as the commercial Cobalt Strike (CS) product via ExternalC2. |
+| capa-explorer-web.vm | Web interface for exploring and understanding capa results |
+| capa.vm | capa detects capabilities in executable files. You run it against a PE file or shellcode and it tells you what it thinks the program can do. |
+| certify.vm | Certify is a C# tool to enumerate and abuse misconfigurations in Active Directory Certificate Services (AD CS). |
+| chainsaw.vm | Chainsaw provides a powerful 'first-response' capability to quickly identify threats within Windows forensic artefacts such as Event Logs and the MFT file. |
 | chrome.extensions.vm | A package for multiple useful chrome extensions from the Chrome webstore. |
+| cmder.vm | Metapackage for cmder |
+| codetrack.vm | A free .NET Performance Profile and Execution Analyzer |
 | common.vm | Common libraries for VM-packages |
+| confuserex.vm | ConfuserEx is a open-source protector for .NET applications. It is the successor of Confuser project. |
+| covenant.vm | Covenant is a .NET command and control framework that aims to highlight the attack surface of .NET, make the use of offensive .NET tradecraft easier, and serve as a collaborative command and control platform for red teamers. |
+| credninja.vm | This tool will tell you if the credentials you dumped are valid on the domain, and if you have local administrator access to a host. |
+| cryptotester.vm | Utility tool for performing cryptanalysis with a focus on ransomware cryptography |
+| cutter.vm | Cutter is a FOSS dissassembler/decompiler |
+| cyberchef.vm | The Cyber Swiss Army Knife - a web app for encryption, encoding, compression, data analysis, and more. |
+| cygwin.vm | Wrapper for cygwin and useful cygwin packages |
+| de4dot-cex.vm | A de4dot fork with full support for vanilla ConfuserEx |
 | debloat.vm | Debloat and performance configurations for Windows OS |
+| dependencywalker.vm | Scans PE files and builds a hierarchical tree diagram of all dependent modules |
+| dex2jar.vm | Tools to work with android .dex and java .class files. |
+| didier-stevens-beta.vm | Beta versions of Didier Stevens's software |
+| didier-stevens-suite.vm | Tools collection by Didier Stevens |
+| die.vm | Detect It Easy, or abbreviated "DIE" is a program for determining types of files. |
+| dll-to-exe.vm | Converts a DLL into a ready-to-use EXE |
+| dnlib.vm | .NET module/assembly reader/writer library |
+| dnspyex.vm | dnSpyEx is a unofficial continuation of the dnSpy project which is a debugger and .NET assembly editor. You can use it to edit and debug assemblies even if you don't have any source code available. |
 | dokan.vm | Dokan simplifies the creation of custom file systems on Windows without the complexity of developing kernel-level drivers, offering an accessible solution for file system development, similar to FUSE on Linux. |
+| dotdumper.vm | An automatic unpacker and logger for DotNet Framework targeting files |
 | dotnet-6.vm | Metapackage for .NET6 to ensure all packages use the same version. |
 | dotnet-8.vm | Metapackage for .NET8 to ensure all packages use the same version. |
+| dotnettojscript.vm | A tool to generate a JScript which bootstraps an arbitrary .NET Assembly and class. |
+| dumpert.vm | This tool demonstrates the use of direct System Calls and API unhooking and combines these techniques in a proof of concept code which can be used to create a LSASS memory dump using Cobalt Strike. |
+| egress-assess.vm | Egress-Assess is a tool used to test egress data detection capabilities. |
+| event-log-explorer.vm | Software solution for viewing, analyzing and monitoring events recorded in Microsoft Windows event logs. |
+| evilclippy.vm | A cross-platform assistant for creating malicious MS Office documents. Can hide VBA macros, stomp VBA code (via P-Code) and confuse macro analysis tools. |
+| evtxecmd.vm | Event log (evtx) parser with standardized CSV, XML, and json output! Custom maps, locked file support, and more! |
+| exeinfope.vm | Displays metadata for a variety of file types and identifies many executable packers |
+| exiftool.vm | A tool for reeding and writing file metadata |
+| explorersuite.vm | A suite of tools including CFF Explorer and a process viewer. |
+| extreme_dumper.vm | .NET Assembly Dumper from memory of processes. |
+| ezviewer.vm | Standalone, zero dependency viewer for .doc, .docx, .xls, .xlsx, .txt, .log, .rtf, .otd, .htm, .html, .mht, .csv, and .pdf. Any non-supported files are shown in a hex editor (with data interpreter!) |
+| fakenet-ng.vm | FakeNet-NG is a dynamic network analysis tool. |
+| fiddler.vm | Intercepts, decrypts, and analyzes HTTPS traffic |
+| file.vm | A Windows port of the Linux `file` utility for checking header magics |
+| floss.vm | FLOSS uses advanced static analysis techniques to automatically deobfuscate strings from malware binaries. You can use it just like strings.exe to enhance basic static analysis of unknown binaries. |
+| ftk-imager.vm | The tool provides full disk imaging capabilities, mount images, preview data from forensic images, and seamlessly export files in common forensic formats, with an option for RAM capture. |
+| fuzzdb.vm | FuzzDB is the most comprehensive open dictionary of fault injection patterns, predictable resource locations, and regex for matching server responses. |
+| gadgettojscript.vm | A tool for generating .NET serialized gadgets that can trigger .NET assembly load/execution when deserialized using BinaryFormatter from JS/VBS/VBA scripts. |
+| garbageman.vm | A set of tools designed for .NET heap analysis. |
+| getlapspasswords.vm | PowerShell function to pull the local admin passwords from LDAP, stored there by LAPS. |
+| ghidra.vm | A software reverse engineering (SRE) suite of tools developed by NSA's Research Directorate in support of the Cybersecurity mission. |
+| gobuster.vm | Directory/file and DNS busting tool written in Go |
 | googlechrome.vm | Chrome is a popular web browser. |
+| goresym.vm | Go symbol recovery tool |
+| gowitness.vm | Website screenshot utility written in Golang, that uses Chrome Headless to generate screenshots of web interfaces using the command line, with a handy report viewer to process results. |
+| group3r.vm | Group3r is a tool for pentesters and red teamers to rapidly enumerate relevant settings in AD Group Policy, and to identify exploitable misconfigurations. |
+| hashcat.vm | Hashcat is a fast password recovery utility. |
+| hasher.vm | Hash all the things |
+| hashmyfiles.vm | HashMyFiles is small utility that allows you to calculate the MD5 and SHA1 hashes of one or more files in your system. You can easily copy the MD5/SHA1 hashes list into the clipboard, or save them into text/html/xml file. |
+| hayabusa.vm | Windows event log fast forensics timeline generator and threat hunting tool |
+| hollowshunter.vm | Scans all running processes. Recognizes and dumps a variety of potentially malicious implants (replaced/implanted PEs, shellcodes, hooks, in-memory patches). |
+| hxd.vm | Freeware hex editor |
 | ida.plugin.capa.vm | capa explorer is an IDAPython plugin that integrates capa with IDA Pro. |
 | ida.plugin.comida.vm | IDA Plugin that help analyzing modules using COM. |
 | ida.plugin.dereferencing.vm | IDA Pro plugin that implements new registers and stack views. |
@@ -444,7 +388,27 @@
 | ida.plugin.sigmaker.vm | Signature Maker Plugin for IDA Pro 8.3. |
 | ida.plugin.xray.vm | Hexrays decompiler plugin that colorizes and filters the decompiler's output based on regular expressions |
 | ida.plugin.xrefer.vm | Custom navigation interface within IDA. |
+| idafree.vm | Free version of IDA Pro, a powerful Interactive DisAssembler and debugger. |
+| idapro.vm | IDA Pro 9 is an interactive DisAssembler and debugger. The installation requires an IDA Pro installer `ida-pro_9*.exe` (and optionally a license file) in the Desktop. Get your installer from https://hex-rays.com/ida-pro. |
+| idr.vm | Interactive Delphi Reconstructor |
+| ifpstools.vm | IFPSTools.NET: tools for working with RemObject PascalScript compiled bytecode files |
+| ilspy.vm | The open-source .NET assembly browser and decompiler. |
+| imhex.vm | A Hex Editor for Reverse Engineers, Programmers and people who value their retinas when working at 3 AM. |
+| innoextract.vm | A tool to extract Inno Setup installers. |
+| innounp.vm | Unpacker for Inno Setup installers. |
 | installer.vm | Generic installer for custom virtual machines. |
+| internal-monologue.vm | Internal Monologue Attack: Retrieving NTLM Hashes without Touching LSASS |
+| internet_detector.vm | Tool that changes the background and a taskbar icon if it detects internet connectivity |
+| inveigh.vm | Inveigh is a cross-platform .NET IPv4/IPv6 machine-in-the-middle tool for penetration testers. |
+| invokedosfuscation.vm | Invoke-DOSfuscation is a PowerShell v2.0+ compatible cmd.exe command obfuscation framework. |
+| invokeobfuscation.vm | Invoke-Obfuscation is a PowerShell v2.0+ compatible PowerShell command and script obfuscator. |
+| ipython.vm | A powerful interactive Python shell |
+| isd.vm | Inno Setup Decompiler |
+| jlecmd.vm | Jump List parser |
+| js-beautify.vm | JavaScript beautifier and deobfuscator. |
+| js-deobfuscator.vm | Deobfuscator to remove common JS obfuscation techniques. |
+| juicypotato.vm | Local Privilege Escalation tool that abuses the SeImpersonatePrivilege to go from a Windows Service Account to NT AUTHORITY\SYSTEM |
+| jumplist_explorer.vm | GUI based Jump List viewer |
 | libraries.python3.vm | Metapackage to install common Python libraries |
 | nodejs.vm | Metapackage for Node.js to ensure all packages use the same Node.js version. |
 | notepadpp.plugin.compare.vm | ComparePlus plugin for Notepad++ |
