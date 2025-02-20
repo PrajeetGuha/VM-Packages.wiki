@@ -1,84 +1,8 @@
-## Command & Control
-
-| Package | Description |
-|---|---|
-| merlin.vm | Merlin is a cross-platform post-exploitation Command and Control server and agent written in Go. |
-| metasploit.vm | A computer security project that provides information about security vulnerabilities, aids in penetration testing, and IDS signature development. |
-| sliver.vm | Sliver is an open source cross-platform adversary emulation/red team framework. |
-| wmimplant.vm | WMImplant is a PowerShell based tool that leverages WMI to both perform actions against targeted machines, but also as the C2 channel for issuing commands and receiving results. |
-
-
-## Credential Access
-
-| Package | Description |
-|---|---|
-| keethief.vm | Allows for the extraction of KeePass 2.X key material from memory, as well as the backdooring and enumeration of the KeePass trigger system. |
-| kerbrute.vm | A tool to quickly bruteforce and enumerate valid Active Directory accounts through Kerberos Pre-Authentication |
-| mailsniper.vm | MailSniper is a penetration testing tool for searching through email in a Microsoft Exchange environment for specific terms and performing password spraying. |
-| mimikatz.vm | Mimikatz is an open-source application that allows users to view and save authentication credentials such as Kerberos tickets |
-| nanodump.vm | A Beacon Object File that creates a minidump of the LSASS process. |
-| rubeus.vm | Rubeus is a C# toolset for raw Kerberos interaction and abuses. |
-| safetykatz.vm | SafetyKatz is a combination of slightly modified version of @gentilkiwi's Mimikatz project and @subtee's .NET PE Loader. |
-| sharpcliphistory.vm | SharpClipHistory is a .NET 4.5 application written in C# that can be used to read the contents of a user's clipboard history in Windows 10 starting from the 1809 Build. |
-| sharpdump.vm | SharpDump is a C# port of PowerSploit's Out-Minidump.ps1 functionality. |
-| sharplaps.vm | This executable is made to be executed within Cobalt Strike session using execute-assembly. It will retrieve the LAPS password from the Active Directory. |
-| sharpsecdump.vm | .Net port of the remote SAM + LSA Secrets dumping functionality of impacket's secretsdump.py |
-
-
 ## Debuggers
 
 | Package | Description |
 |---|---|
-| ollydbg.vm | OllyDbg is a 32-bit assembler level analysing debugger for Windows. Emphasis on binary code analysis makes it particularly useful in cases where source is unavailable. |
-| ollydbg2.vm | OllyDbg2 is a 32-bit assembler level analysing debugger for Windows. Emphasis on binary code analysis makes it particularly useful in cases where source is unavailable. |
-| ttd.vm | Time travel debugging command line utility. |
-| windbg.vm | WinDbg is a debugger that can be used to analyze crash dumps, debug live user-mode and kernel-mode code, and examine CPU registers and memory. |
-| x64dbg.vm | An open-source x64/x32 debugger for Windows. |
-
-
-## Documents
-
-| Package | Description |
-|---|---|
-| microsoft-office.vm | Microsoft Office ProPlus2024Retail. |
-| offvis.vm | The Microsoft Office Visualization Tool (OffVis) is a tool from Microsoft that helps understanding the Microsoft Office binary file format in order to deconstruct .doc-, .xls- and .ppt-based targeted attacks. |
-| onenoteanalyzer.vm | A C# based tool for analyzing malicious OneNote documents. |
-| pdfstreamdumper.vm | PDFStreamDumper is a free, open source tool to analyze malicious PDF documents. |
-
-
-## dotNet
-
-| Package | Description |
-|---|---|
-| net-reactor-slayer.vm | NETReactorSlayer is an open source (GPLv3) deobfuscator and unpacker for Eziriz .NET Reactor. |
-| psnotify.vm | A POC tool to fight .NET anti-dumping tricks. |
-| rundotnetdll.vm | A simple utility to list all methods of a given .NET Assembly and to invoke them. |
-| sfextract.vm | command-line utility to extract files from single file bundles in .NET |
-
-
-## Exploitation
-
-| Package | Description |
-|---|---|
-| microburst.vm | MicroBurst includes functions and scripts that support Azure Services discovery, weak configuration auditing, and post exploitation actions such as credential dumping. |
-| petitpotam.vm | PoC tool to coerce Windows hosts to authenticate to other machines via MS-EFSRPC EfsRpcOpenFileRaw or other functions |
-| powermad.vm | Powermad includes a set of functions for exploiting ms-DS-MachineAccountQuota without attaching an actual system to AD |
-| powersploit.vm | PowerSploit is a collection of Microsoft PowerShell modules that can be used to aid penetration testers during all phases of an assessment. |
-| powerupsql.vm | PowerUpSQL includes functions that support SQL Server discovery, weak configuration auditing, privilege escalation on scale, and post exploitation actions such as OS command execution. |
-| powerzure.vm | PowerZure is a PowerShell project created to assess and exploit resources within Microsoft’s cloud platform, Azure. |
-| sharpdpapi.vm | SharpDPAPI is a C# port of some DPAPI functionality from @gentilkiwi's Mimikatz project. |
-| sharpup.vm | SharpUp is a C# port of various PowerUp functionality for auditing potential privilege escalation paths. |
-| spoolsample.vm | PoC tool to coerce Windows hosts authenticate to other machines via the MS-RPRN RPC interface. |
-| sqlrecon.vm | MSSQL toolkit for reconnaissance and post-exploitation |
-| teamfiltration.vm | TeamFiltration is a cross-platform framework for enumerating, spraying, exfiltrating, and backdooring O365 AAD accounts. |
-| whisker.vm | Whisker is a C# tool for taking over Active Directory user and computer accounts by manipulating their msDS-KeyCredentialLink attribute, effectively adding "Shadow Credentials" to the target account. |
-
-
-## File Information
-
-| Package | Description |
-|---|---|
-| magika.vm | Magika is an AI powered file type detection tool that uses deep learning to provide accurate detection. |
+| capesolo.vm | Standalone sandbox tool with unpacker and debugger |
 
 
 ## Forensic
@@ -86,59 +10,6 @@
 | Package | Description |
 |---|---|
 | dcode.vm | Utility for converting data found on desktop and mobile devices into human-readable timestamps. |
-| kernel-ost-viewer.vm | Facilitates efficient OST file recovery with features such as advanced message search, snapshot management and diverse file format saving. |
-| kernel-outlook-pst-viewer.vm | Standalone platform for opening PST files without installing MS Outlook. |
-| lecmd.vm | Parse lnk files |
-| logfileparser.vm | Decode and dump lots of transaction information from the $LogFile on NTFS. |
-| memprocfs.vm | MemProcFS is an easy and convenient way of viewing physical memory as files in a virtual file system. |
-| mft_explorer.vm | Graphical $MFT viewer |
-| mftecmd.vm | $MFT, $Boot, $J, $SDS, $I30, and $LogFile (coming soon) parser. Handles locked files |
-| pecmd.vm | Prefetch parser |
-| rbcmd.vm | Recycle Bin artifact (INFO2/$I) parser |
-| recentfilecacheparser.vm | RecentFileCache parser |
-| recmd.vm | Powerful command line Registry tool searching, multi-hive support, plugins, and more |
-| rla.vm | Replay transaction logs and update Registry hives so they are no longer dirty. Useful when tools do not know how to handle transaction logs |
-| sbecmd.vm | ShellBags Explorer, command line edition, for exporting shellbag data |
-| sdb_explorer.vm | Shim database GUI |
-| shellbags_explorer.vm | GUI for browsing shellbags data. Handles locked files |
-| sqlecmd.vm | Find and process SQLite files according to your needs with maps! |
-| srumecmd.vm | Process SRUDB.dat and (optionally) SOFTWARE hive for network, process, and energy info! |
-| sumecmd.vm | Process Microsoft User Access Logs found under "C:\Windows\System32\LogFiles\SUM" |
-| testdisk.vm | A robust data recovery tool, TestDisk, specializes in restoring lost partitions across diverse filesystems and facilitates file undeletion within supported filesystems. |
-| timeline_explorer.vm | View CSV and Excel files, filter, group, sort, etc. with ease |
-| vscmount.vm | Mount all VSCs on a drive letter to a given mount point |
-| wxtcmd.vm | Windows 10 Timeline database parser |
-| yara.vm | The pattern matching swiss knife |
-
-
-## Java & Android
-
-| Package | Description |
-|---|---|
-| recaf.vm | java bytecode editor |
-
-
-## Javascript
-
-| Package | Description |
-|---|---|
-| malware-jail.vm | Sandbox for semi-automatic Javascript malware analysis, deobfuscation and payload extraction. |
-| obfuscator-io-deobfuscator.vm | A deobfuscator for scripts obfuscated by Obfuscator.io |
-
-
-## Lateral Movement
-
-| Package | Description |
-|---|---|
-| sharpexec.vm | SharpExec is an offensive security C# tool designed to aid with lateral movement. |
-
-
-## Memory
-
-| Package | Description |
-|---|---|
-| pesieve.vm | pe-sieve recognizes and dumps variety of implants within the scanned process. |
-| processdump.vm | Process Dump is a Windows reverse-engineering command-line tool to dump malware memory components back to disk for analysis. |
 
 
 ## Networking
@@ -146,146 +17,21 @@
 | Package | Description |
 |---|---|
 | netcat.vm | Netcat is a networking utility for reading from and writing to network connections using TCP or UDP. |
-| networkminer.vm | NetworkMiner is an open source Network Forensic Analysis Tool for Windows, but also works in Linux or Mac OS X. NetworkMiner can be used as a passive network sniffer in order to detect operating systems, sessions, hostnames, open ports etc. without putting any traffic on the network. NetworkMiner can also parse PCAP files for off-line analysis and to reassemble transmitted files and certificates from PCAP files. |
 | nmap.vm | Port scanning utility and nc replacement with extended features |
-| openvpn.vm | OpenVPN is a full-featured open source SSL VPN solution that accommodates a wide range of configurations. |
-| powercat.vm | PowerShell implementation of netcat functionality |
-| putty.vm | PuTTY is a free implementation of SSH and Telnet for Windows and Unix platforms, along with an xterm terminal emulator. |
-| streamdivert.vm | StreamDivert has the ability to relay all incoming SMB connections to port 445 to another server, or only relay specific incoming SMB connections from a specific set of source IP's to another server. |
-| telnet.vm | A network protocol used to virtually access a computer and to provide a two-way, collaborative and text-based communication channel between two machines |
-| windump.vm | Windows version of tcpdump, the command line network analyzer for UNIX |
-| wireshark.vm | Wireshark lets you capture and interactively browse the traffic running on a computer network. |
-
-
-## Packers
-
-| Package | Description |
-|---|---|
-| pkg-unpacker.vm | Unpacker for pkg applications. |
-| uniextract2.vm | Universal Extractor 2 is an unofficial updated and extended version of the original UniExtract by Jared Breland. |
-| upx.vm | UPX is a free, secure, portable, extendable, high-performance executable packer for several executable formats. |
-
-
-## Payload Development
-
-| Package | Description |
-|---|---|
-| stracciatella.vm | Powershell runspace from within C# (aka SharpPick technique) with AMSI, ETW and Script Block Logging disabled. |
-| syswhispers2.vm | SysWhispers helps with evasion by generating header/ASM files implants can use to make direct system calls. |
-| syswhispers3.vm | SysWhispers helps with evasion by generating header/ASM files implants can use to make direct system calls. |
-| unhook-bof.vm | This is a Beacon Object File to refresh DLLs and remove their hooks. The code is from Cylance's Universal Unhooking research. |
-
-
-## PE
-
-| Package | Description |
-|---|---|
-| pe_unmapper.vm | Small tool to convert beteween the PE alignments (raw and virtual) |
-| peanatomist.vm | PE Analysis tool providing detailed information |
-| pebear.vm | Delivers fast and flexible "first view" for malware analysts |
-| peid.vm | PEiD detects most common packers, cryptors and compilers for PE files. |
-| pestudio.vm | The goal of pestudio is to spot artifacts of executable files in order to ease and accelerate Malware Initial Assessment. |
-| setdllcharacteristics.vm | A CLI tool for manipulating ASLR, DEP, and check signature flags of PE files |
 
 
 ## Productivity Tools
 
 | Package | Description |
 |---|---|
-| nasm.vm | Netwide Assembler |
 | notepadplusplus.vm | Wrapper for Notepad++ |
-| tor-browser.vm | The Tor software protects you by bouncing your communications around a distributed network of relays run by volunteers all around the world. |
-| vcbuildtools.vm | Metapackage that requires the dependencies below:
-- visualstudio2017buildtools
-- visualstudio2017-workload-vctools
- |
-| visualstudio.vm | IDE. |
-| vscode.vm | VSCode is a modern, open-source code editor. |
-| windows-terminal.vm | Windows Terminal is a new, modern, feature-rich, productive terminal application for command-line users. |
-
-
-## Python
-
-| Package | Description |
-|---|---|
-| pycdas.vm | Python byte-code disassembler |
-| pycdc.vm | Python decompiler |
-| uncompyle6.vm | A decompiler for Python 1.0-3.8. |
-| unpyc3.vm | A decompiler for Python 3.7+. |
-
-
-## Reconnaissance
-
-| Package | Description |
-|---|---|
-| ldapnomnom.vm | Anonymously bruteforce Active Directory usernames from Domain Controllers by abusing LDAP Ping requests (cLDAP) |
-| mfasweep.vm | MFASweep is a PowerShell script that attempts to log in to various Microsoft services using a provided set of credentials and will attempt to identify if MFA is enabled. |
-| netgpppassword.vm | .NET/C# implementation of Get-GPPPassword. Retrieves the plaintext password and other information for accounts pushed through Group Policy Preferences. |
-| outflank-c2-tool-collection.vm | Contains a collection of tools which integrate with Cobalt Strike (and possibly other C2 frameworks) through BOF and reflective DLL loading techniques. |
-| routesixtysink.vm | Route Sixty-Sink is an open source tool that enables defenders and security researchers alike to quickly identify vulnerabilities in any .NET assembly using automated source-to-sink analysis. |
-| seatbelt.vm | Seatbelt is a C# project that performs a number of security oriented host-survey "safety checks" relevant from both offensive and defensive security perspectives. |
-| sharphound.vm | SharpHound is an Active Directory ingester tool for BloodHound. |
-| sharpview.vm | .NET port of PowerView used for information gathering within Active Directory |
-| sharpwmi.vm | SharpWMI is a C# implementation of various WMI functionality. |
-| situational-awareness-bof.vm | Provides a set of basic situational awareness commands implemented in a Beacon Object File (BOF). This allows you to perform some checks on a host before you begin executing commands that may be more invasive. |
-| snaffler.vm | Snaffler is a tool for enumerating accessible SMB shares in an Active Directory environment. |
-| trustedsec-remote-ops-bof.vm | Addition to Situational Awareness BOFs intended for single task Windows primitives such as creating a task, stopping a service, etc. |
 
 
 ## Registry
 
 | Package | Description |
 |---|---|
-| reg_export.vm | A CLI that exports the raw content of a registry value to a file |
 | regcool.vm | In addition to all the features that you can find in RegEdit and RegEdt32, RegCool adds many powerful features that allow you to work faster and more efficiently with registry related tasks |
-| registry_explorer.vm | Registry viewer with searching, multi-hive support, plugins, and more. Handles locked files |
-| regshot.vm | Regshot is a small, free and open-source registry compare utility that allows you to quickly take a snapshot of your registry and then compare it with a second one - done after doing system changes or installing a new software product. |
-| total-registry.vm | Replacement for the Windows built-in Regedit.exe tool with improved features. |
-
-
-## Shellcode
-
-| Package | Description |
-|---|---|
-| scdbg.vm | scdbg is an emulation based shellcode API logger and debugger |
-| sclauncher.vm | A small program to load 32-bit shellcode and allow for execution or debugging. Can also output PE files from shellcode. |
-| sclauncher64.vm | A small program to load 64-bit shellcode and allow for execution or debugging. Can also output PE files from shellcode. |
-| shellcode_launcher.vm | Shellcode launcher utility |
-
-
-## Utilities
-
-| Package | Description |
-|---|---|
-| map.vm | Handful of small utility type applications useful for analyzing malicious code. |
-| pdbresym.vm | Download PDBs |
-| pma-labs.vm | Binaries for the book Practical Malware Analysis |
-| procdot.vm | Creates visual graphs from procmon output |
-| rat-king-parser.vm | multi-family RAT config parser/extractor |
-| resourcehacker.vm | Resource Hacker is a resource editor for 32bit and 64bit Windows applications. |
-| rpcview.vm | RpcView is an open-source tool to explore and decompile all RPC functionalities present on a Microsoft system |
-| sqlitebrowser.vm | Open source tool to create, design, and edit database files compatible with SQLite. |
-| sysinternals.vm | Sysinternals suite. |
-| systeminformer.vm | A free, powerful, multi-purpose tool that helps you monitor system resources, debug software and detect malware. |
-| vnc-viewer.vm | Tool for connecting to and interacting with VNC servers. |
-| winscp.vm | WinSCP is an open source free SFTP client, SCP client, FTPS client and FTP client for Windows. Its main function is file transfer between a local and a remote computer. |
-
-
-## Visual Basic
-
-| Package | Description |
-|---|---|
-| vb-decompiler-lite.vm | Visual Basic decompiler |
-| vbdec.vm | VBDec works as a VB6 disassembler, PCode debugger, structure viewer for all vb6 executables, and can generate IDA scripts to integrate structures and named function offsets. |
-
-
-## Wordlists
-
-| Package | Description |
-|---|---|
-| payloadsallthethings.vm | A list of useful payloads and bypasses for Web Application Security. |
-| seclists.vm | SecLists is the security tester's companion. It's a collection of multiple types of lists used during security assessments, collected in one place. |
-| statistically-likely-usernames.vm | This resource contains wordlists for creating statistically likely usernames for use in username-enumeration, simulated password-attacks and other security testing tasks. |
 
 
 ## Not Categorized
@@ -409,26 +155,167 @@
 | js-deobfuscator.vm | Deobfuscator to remove common JS obfuscation techniques. |
 | juicypotato.vm | Local Privilege Escalation tool that abuses the SeImpersonatePrivilege to go from a Windows Service Account to NT AUTHORITY\SYSTEM |
 | jumplist_explorer.vm | GUI based Jump List viewer |
+| keethief.vm | Allows for the extraction of KeePass 2.X key material from memory, as well as the backdooring and enumeration of the KeePass trigger system. |
+| kerbrute.vm | A tool to quickly bruteforce and enumerate valid Active Directory accounts through Kerberos Pre-Authentication |
+| kernel-ost-viewer.vm | Facilitates efficient OST file recovery with features such as advanced message search, snapshot management and diverse file format saving. |
+| kernel-outlook-pst-viewer.vm | Standalone platform for opening PST files without installing MS Outlook. |
+| ldapnomnom.vm | Anonymously bruteforce Active Directory usernames from Domain Controllers by abusing LDAP Ping requests (cLDAP) |
+| lecmd.vm | Parse lnk files |
 | libraries.python3.vm | Metapackage to install common Python libraries |
+| logfileparser.vm | Decode and dump lots of transaction information from the $LogFile on NTFS. |
+| magika.vm | Magika is an AI powered file type detection tool that uses deep learning to provide accurate detection. |
+| mailsniper.vm | MailSniper is a penetration testing tool for searching through email in a Microsoft Exchange environment for specific terms and performing password spraying. |
+| malware-jail.vm | Sandbox for semi-automatic Javascript malware analysis, deobfuscation and payload extraction. |
+| map.vm | Handful of small utility type applications useful for analyzing malicious code. |
+| memprocfs.vm | MemProcFS is an easy and convenient way of viewing physical memory as files in a virtual file system. |
+| merlin.vm | Merlin is a cross-platform post-exploitation Command and Control server and agent written in Go. |
+| metasploit.vm | A computer security project that provides information about security vulnerabilities, aids in penetration testing, and IDS signature development. |
+| mfasweep.vm | MFASweep is a PowerShell script that attempts to log in to various Microsoft services using a provided set of credentials and will attempt to identify if MFA is enabled. |
+| mft_explorer.vm | Graphical $MFT viewer |
+| mftecmd.vm | $MFT, $Boot, $J, $SDS, $I30, and $LogFile (coming soon) parser. Handles locked files |
+| microburst.vm | MicroBurst includes functions and scripts that support Azure Services discovery, weak configuration auditing, and post exploitation actions such as credential dumping. |
+| microsoft-office.vm | Microsoft Office ProPlus2024Retail. |
+| mimikatz.vm | Mimikatz is an open-source application that allows users to view and save authentication credentials such as Kerberos tickets |
+| nanodump.vm | A Beacon Object File that creates a minidump of the LSASS process. |
+| nasm.vm | Netwide Assembler |
+| net-reactor-slayer.vm | NETReactorSlayer is an open source (GPLv3) deobfuscator and unpacker for Eziriz .NET Reactor. |
+| netgpppassword.vm | .NET/C# implementation of Get-GPPPassword. Retrieves the plaintext password and other information for accounts pushed through Group Policy Preferences. |
+| networkminer.vm | NetworkMiner is an open source Network Forensic Analysis Tool for Windows, but also works in Linux or Mac OS X. NetworkMiner can be used as a passive network sniffer in order to detect operating systems, sessions, hostnames, open ports etc. without putting any traffic on the network. NetworkMiner can also parse PCAP files for off-line analysis and to reassemble transmitted files and certificates from PCAP files. |
 | nodejs.vm | Metapackage for Node.js to ensure all packages use the same Node.js version. |
 | notepadpp.plugin.compare.vm | ComparePlus plugin for Notepad++ |
 | notepadpp.plugin.jstool.vm | A JavaScript (JSON) tool for Notepad++ (formerly JSMinNpp) |
 | notepadpp.plugin.xmltools.vm | XML Tools plugin for Notepad++ |
 | npcap.vm | Npcap is an architecture for packet capture and network analysis for Windows operating systems, consisting of a software library and a network driver. |
+| obfuscator-io-deobfuscator.vm | A deobfuscator for scripts obfuscated by Obfuscator.io |
+| offvis.vm | The Microsoft Office Visualization Tool (OffVis) is a tool from Microsoft that helps understanding the Microsoft Office binary file format in order to deconstruct .doc-, .xls- and .ppt-based targeted attacks. |
 | ollydbg.plugin.ollydumpex.vm | This plugin is process memory dumper for OllyDbg and Immunity Debugger. OllyDumpEx = OllyDump + PE Dumper - obsoleted + useful features |
 | ollydbg.plugin.scyllahide.vm | ScyllaHide is an advanced open-source x64/x86 user mode Anti-Anti-Debug library. |
+| ollydbg.vm | OllyDbg is a 32-bit assembler level analysing debugger for Windows. Emphasis on binary code analysis makes it particularly useful in cases where source is unavailable. |
 | ollydbg2.plugin.ollydumpex.vm | This plugin is process memory dumper for OllyDbg2 and Immunity Debugger. OllyDumpEx = OllyDump + PE Dumper - obsoleted + useful features |
 | ollydbg2.plugin.scyllahide.vm | ScyllaHide is an advanced open-source x64/x86 user mode Anti-Anti-Debug library. |
+| ollydbg2.vm | OllyDbg2 is a 32-bit assembler level analysing debugger for Windows. Emphasis on binary code analysis makes it particularly useful in cases where source is unavailable. |
+| onenoteanalyzer.vm | A C# based tool for analyzing malicious OneNote documents. |
 | openjdk.vm | Metapackage for OpenJDK to ensure all packages use the same OpenJDK version. |
+| openvpn.vm | OpenVPN is a full-featured open source SSL VPN solution that accommodates a wide range of configurations. |
+| outflank-c2-tool-collection.vm | Contains a collection of tools which integrate with Cobalt Strike (and possibly other C2 frameworks) through BOF and reflective DLL loading techniques. |
+| payloadsallthethings.vm | A list of useful payloads and bypasses for Web Application Security. |
+| pdbresym.vm | Download PDBs |
 | pdbs.pdbresym.vm | Download PDBs |
+| pdfstreamdumper.vm | PDFStreamDumper is a free, open source tool to analyze malicious PDF documents. |
+| pe_unmapper.vm | Small tool to convert beteween the PE alignments (raw and virtual) |
+| peanatomist.vm | PE Analysis tool providing detailed information |
+| pebear.vm | Delivers fast and flexible "first view" for malware analysts |
+| pecmd.vm | Prefetch parser |
+| peid.vm | PEiD detects most common packers, cryptors and compilers for PE files. |
+| pesieve.vm | pe-sieve recognizes and dumps variety of implants within the scanned process. |
+| pestudio.vm | The goal of pestudio is to spot artifacts of executable files in order to ease and accelerate Malware Initial Assessment. |
+| petitpotam.vm | PoC tool to coerce Windows hosts to authenticate to other machines via MS-EFSRPC EfsRpcOpenFileRaw or other functions |
+| pkg-unpacker.vm | Unpacker for pkg applications. |
+| pma-labs.vm | Binaries for the book Practical Malware Analysis |
+| powercat.vm | PowerShell implementation of netcat functionality |
+| powermad.vm | Powermad includes a set of functions for exploiting ms-DS-MachineAccountQuota without attaching an actual system to AD |
+| powersploit.vm | PowerSploit is a collection of Microsoft PowerShell modules that can be used to aid penetration testers during all phases of an assessment. |
+| powerupsql.vm | PowerUpSQL includes functions that support SQL Server discovery, weak configuration auditing, privilege escalation on scale, and post exploitation actions such as OS command execution. |
+| powerzure.vm | PowerZure is a PowerShell project created to assess and exploit resources within Microsoft’s cloud platform, Azure. |
+| procdot.vm | Creates visual graphs from procmon output |
+| processdump.vm | Process Dump is a Windows reverse-engineering command-line tool to dump malware memory components back to disk for analysis. |
+| psnotify.vm | A POC tool to fight .NET anti-dumping tricks. |
+| putty.vm | PuTTY is a free implementation of SSH and Telnet for Windows and Unix platforms, along with an xterm terminal emulator. |
+| pycdas.vm | Python byte-code disassembler |
+| pycdc.vm | Python decompiler |
 | python3.vm | Metapackage for Python 3 to ensure all packages use the same Python version. |
+| rat-king-parser.vm | multi-family RAT config parser/extractor |
+| rbcmd.vm | Recycle Bin artifact (INFO2/$I) parser |
+| recaf.vm | java bytecode editor |
+| recentfilecacheparser.vm | RecentFileCache parser |
+| recmd.vm | Powerful command line Registry tool searching, multi-hive support, plugins, and more |
+| reg_export.vm | A CLI that exports the raw content of a registry value to a file |
+| registry_explorer.vm | Registry viewer with searching, multi-hive support, plugins, and more. Handles locked files |
+| regshot.vm | Regshot is a small, free and open-source registry compare utility that allows you to quickly take a snapshot of your registry and then compare it with a second one - done after doing system changes or installing a new software product. |
+| resourcehacker.vm | Resource Hacker is a resource editor for 32bit and 64bit Windows applications. |
+| rla.vm | Replay transaction logs and update Registry hives so they are no longer dirty. Useful when tools do not know how to handle transaction logs |
+| routesixtysink.vm | Route Sixty-Sink is an open source tool that enables defenders and security researchers alike to quickly identify vulnerabilities in any .NET assembly using automated source-to-sink analysis. |
+| rpcview.vm | RpcView is an open-source tool to explore and decompile all RPC functionalities present on a Microsoft system |
+| rubeus.vm | Rubeus is a C# toolset for raw Kerberos interaction and abuses. |
+| rundotnetdll.vm | A simple utility to list all methods of a given .NET Assembly and to invoke them. |
+| safetykatz.vm | SafetyKatz is a combination of slightly modified version of @gentilkiwi's Mimikatz project and @subtee's .NET PE Loader. |
+| sbecmd.vm | ShellBags Explorer, command line edition, for exporting shellbag data |
+| scdbg.vm | scdbg is an emulation based shellcode API logger and debugger |
+| sclauncher.vm | A small program to load 32-bit shellcode and allow for execution or debugging. Can also output PE files from shellcode. |
+| sclauncher64.vm | A small program to load 64-bit shellcode and allow for execution or debugging. Can also output PE files from shellcode. |
+| sdb_explorer.vm | Shim database GUI |
+| seatbelt.vm | Seatbelt is a C# project that performs a number of security oriented host-survey "safety checks" relevant from both offensive and defensive security perspectives. |
+| seclists.vm | SecLists is the security tester's companion. It's a collection of multiple types of lists used during security assessments, collected in one place. |
+| setdllcharacteristics.vm | A CLI tool for manipulating ASLR, DEP, and check signature flags of PE files |
+| sfextract.vm | command-line utility to extract files from single file bundles in .NET |
+| sharpcliphistory.vm | SharpClipHistory is a .NET 4.5 application written in C# that can be used to read the contents of a user's clipboard history in Windows 10 starting from the 1809 Build. |
+| sharpdpapi.vm | SharpDPAPI is a C# port of some DPAPI functionality from @gentilkiwi's Mimikatz project. |
+| sharpdump.vm | SharpDump is a C# port of PowerSploit's Out-Minidump.ps1 functionality. |
+| sharpexec.vm | SharpExec is an offensive security C# tool designed to aid with lateral movement. |
+| sharphound.vm | SharpHound is an Active Directory ingester tool for BloodHound. |
+| sharplaps.vm | This executable is made to be executed within Cobalt Strike session using execute-assembly. It will retrieve the LAPS password from the Active Directory. |
+| sharpsecdump.vm | .Net port of the remote SAM + LSA Secrets dumping functionality of impacket's secretsdump.py |
+| sharpup.vm | SharpUp is a C# port of various PowerUp functionality for auditing potential privilege escalation paths. |
+| sharpview.vm | .NET port of PowerView used for information gathering within Active Directory |
+| sharpwmi.vm | SharpWMI is a C# implementation of various WMI functionality. |
+| shellbags_explorer.vm | GUI for browsing shellbags data. Handles locked files |
+| shellcode_launcher.vm | Shellcode launcher utility |
+| situational-awareness-bof.vm | Provides a set of basic situational awareness commands implemented in a Beacon Object File (BOF). This allows you to perform some checks on a host before you begin executing commands that may be more invasive. |
+| sliver.vm | Sliver is an open source cross-platform adversary emulation/red team framework. |
+| snaffler.vm | Snaffler is a tool for enumerating accessible SMB shares in an Active Directory environment. |
+| spoolsample.vm | PoC tool to coerce Windows hosts authenticate to other machines via the MS-RPRN RPC interface. |
+| sqlecmd.vm | Find and process SQLite files according to your needs with maps! |
+| sqlitebrowser.vm | Open source tool to create, design, and edit database files compatible with SQLite. |
+| sqlrecon.vm | MSSQL toolkit for reconnaissance and post-exploitation |
+| srumecmd.vm | Process SRUDB.dat and (optionally) SOFTWARE hive for network, process, and energy info! |
+| statistically-likely-usernames.vm | This resource contains wordlists for creating statistically likely usernames for use in username-enumeration, simulated password-attacks and other security testing tasks. |
+| stracciatella.vm | Powershell runspace from within C# (aka SharpPick technique) with AMSI, ETW and Script Block Logging disabled. |
+| streamdivert.vm | StreamDivert has the ability to relay all incoming SMB connections to port 445 to another server, or only relay specific incoming SMB connections from a specific set of source IP's to another server. |
+| sumecmd.vm | Process Microsoft User Access Logs found under "C:\Windows\System32\LogFiles\SUM" |
+| sysinternals.vm | Sysinternals suite. |
+| systeminformer.vm | A free, powerful, multi-purpose tool that helps you monitor system resources, debug software and detect malware. |
+| syswhispers2.vm | SysWhispers helps with evasion by generating header/ASM files implants can use to make direct system calls. |
+| syswhispers3.vm | SysWhispers helps with evasion by generating header/ASM files implants can use to make direct system calls. |
+| teamfiltration.vm | TeamFiltration is a cross-platform framework for enumerating, spraying, exfiltrating, and backdooring O365 AAD accounts. |
+| telnet.vm | A network protocol used to virtually access a computer and to provide a two-way, collaborative and text-based communication channel between two machines |
+| testdisk.vm | A robust data recovery tool, TestDisk, specializes in restoring lost partitions across diverse filesystems and facilitates file undeletion within supported filesystems. |
+| timeline_explorer.vm | View CSV and Excel files, filter, group, sort, etc. with ease |
+| tor-browser.vm | The Tor software protects you by bouncing your communications around a distributed network of relays run by volunteers all around the world. |
+| total-registry.vm | Replacement for the Windows built-in Regedit.exe tool with improved features. |
+| trustedsec-remote-ops-bof.vm | Addition to Situational Awareness BOFs intended for single task Windows primitives such as creating a task, stopping a service, etc. |
+| ttd.vm | Time travel debugging command line utility. |
+| uncompyle6.vm | A decompiler for Python 1.0-3.8. |
+| unhook-bof.vm | This is a Beacon Object File to refresh DLLs and remove their hooks. The code is from Cylance's Universal Unhooking research. |
+| uniextract2.vm | Universal Extractor 2 is an unofficial updated and extended version of the original UniExtract by Jared Breland. |
+| unpyc3.vm | A decompiler for Python 3.7+. |
+| upx.vm | UPX is a free, secure, portable, extendable, high-performance executable packer for several executable formats. |
+| vb-decompiler-lite.vm | Visual Basic decompiler |
+| vbdec.vm | VBDec works as a VB6 disassembler, PCode debugger, structure viewer for all vb6 executables, and can generate IDA scripts to integrate structures and named function offsets. |
+| vcbuildtools.vm | Metapackage that requires the dependencies below:
+- visualstudio2017buildtools
+- visualstudio2017-workload-vctools
+ |
 | vcredist140.vm | Metapackage for Python 3 to ensure all packages use the same Python version. |
+| visualstudio.vm | IDE. |
+| vnc-viewer.vm | Tool for connecting to and interacting with VNC servers. |
+| vscmount.vm | Mount all VSCs on a drive letter to a given mount point |
 | vscode.extension.jupyter.vm | Jupyter notebook support, interactive programming and computing that supports Intellisense, debugging and more. |
 | vscode.extension.python.vm | Python language support with extension access points for IntelliSense (Pylance), Debugging (Python Debugger), linting, formatting, refactoring, unit tests, and more. |
+| vscode.vm | VSCode is a modern, open-source code editor. |
+| whisker.vm | Whisker is a C# tool for taking over Active Directory user and computer accounts by manipulating their msDS-KeyCredentialLink attribute, effectively adding "Shadow Credentials" to the target account. |
+| windbg.vm | WinDbg is a debugger that can be used to analyze crash dumps, debug live user-mode and kernel-mode code, and examine CPU registers and memory. |
+| windows-terminal.vm | Windows Terminal is a new, modern, feature-rich, productive terminal application for command-line users. |
+| windump.vm | Windows version of tcpdump, the command line network analyzer for UNIX |
+| winscp.vm | WinSCP is an open source free SFTP client, SCP client, FTPS client and FTP client for Windows. Its main function is file transfer between a local and a remote computer. |
+| wireshark.vm | Wireshark lets you capture and interactively browse the traffic running on a computer network. |
+| wmimplant.vm | WMImplant is a PowerShell based tool that leverages WMI to both perform actions against targeted machines, but also as the C2 channel for issuing commands and receiving results. |
+| wxtcmd.vm | Windows 10 Timeline database parser |
 | x64dbg.plugin.dbgchild.vm | DbgChild is an x64dbg plugin to automatically attach to spawned child processes. |
 | x64dbg.plugin.ollydumpex.vm | This plugin is process memory dumper for OllyDbg and Immunity Debugger. OllyDumpEx = OllyDump + PE Dumper - obsoleted + useful features |
 | x64dbg.plugin.scyllahide.vm | ScyllaHide is an advanced open-source x64/x86 user mode Anti-Anti-Debug library. |
 | x64dbg.plugin.x64dbgpy.vm | Automating x64dbg using Python. |
+| x64dbg.vm | An open-source x64/x32 debugger for Windows. |
+| yara.vm | The pattern matching swiss knife |
 
 
 
