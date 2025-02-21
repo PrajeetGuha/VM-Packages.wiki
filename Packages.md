@@ -1,10 +1,3 @@
-## Debuggers
-
-| Package | Description |
-|---|---|
-| capesolo.vm | Standalone sandbox tool with unpacker and debugger |
-
-
 ## Forensic
 
 | Package | Description |
@@ -18,20 +11,6 @@
 |---|---|
 | netcat.vm | Netcat is a networking utility for reading from and writing to network connections using TCP or UDP. |
 | nmap.vm | Port scanning utility and nc replacement with extended features |
-
-
-## Productivity Tools
-
-| Package | Description |
-|---|---|
-| notepadplusplus.vm | Wrapper for Notepad++ |
-
-
-## Registry
-
-| Package | Description |
-|---|---|
-| regcool.vm | In addition to all the features that you can find in RegEdit and RegEdt32, RegCool adds many powerful features that allow you to work faster and more efficiently with registry related tasks |
 
 
 ## Not Categorized
@@ -63,6 +42,7 @@
 | c3.vm | C3 (Custom Command and Control) is a tool that allows Red Teams to rapidly develop and utilise esoteric command and control channels (C2). It's a framework that extends other red team tooling, such as the commercial Cobalt Strike (CS) product via ExternalC2. |
 | capa-explorer-web.vm | Web interface for exploring and understanding capa results |
 | capa.vm | capa detects capabilities in executable files. You run it against a PE file or shellcode and it tells you what it thinks the program can do. |
+| capesolo.vm | Standalone sandbox tool with unpacker and debugger |
 | certify.vm | Certify is a C# tool to enumerate and abuse misconfigurations in Active Directory Certificate Services (AD CS). |
 | chainsaw.vm | Chainsaw provides a powerful 'first-response' capability to quickly identify threats within Windows forensic artefacts such as Event Logs and the MFT file. |
 | chrome.extensions.vm | A package for multiple useful chrome extensions from the Chrome webstore. |
@@ -182,6 +162,7 @@
 | netgpppassword.vm | .NET/C# implementation of Get-GPPPassword. Retrieves the plaintext password and other information for accounts pushed through Group Policy Preferences. |
 | networkminer.vm | NetworkMiner is an open source Network Forensic Analysis Tool for Windows, but also works in Linux or Mac OS X. NetworkMiner can be used as a passive network sniffer in order to detect operating systems, sessions, hostnames, open ports etc. without putting any traffic on the network. NetworkMiner can also parse PCAP files for off-line analysis and to reassemble transmitted files and certificates from PCAP files. |
 | nodejs.vm | Metapackage for Node.js to ensure all packages use the same Node.js version. |
+| notepadplusplus.vm | Wrapper for Notepad++ |
 | notepadpp.plugin.compare.vm | ComparePlus plugin for Notepad++ |
 | notepadpp.plugin.jstool.vm | A JavaScript (JSON) tool for Notepad++ (formerly JSMinNpp) |
 | notepadpp.plugin.xmltools.vm | XML Tools plugin for Notepad++ |
@@ -230,6 +211,7 @@
 | recentfilecacheparser.vm | RecentFileCache parser |
 | recmd.vm | Powerful command line Registry tool searching, multi-hive support, plugins, and more |
 | reg_export.vm | A CLI that exports the raw content of a registry value to a file |
+| regcool.vm | In addition to all the features that you can find in RegEdit and RegEdt32, RegCool adds many powerful features that allow you to work faster and more efficiently with registry related tasks |
 | registry_explorer.vm | Registry viewer with searching, multi-hive support, plugins, and more. Handles locked files |
 | regshot.vm | Regshot is a small, free and open-source registry compare utility that allows you to quickly take a snapshot of your registry and then compare it with a second one - done after doing system changes or installing a new software product. |
 | resourcehacker.vm | Resource Hacker is a resource editor for 32bit and 64bit Windows applications. |
