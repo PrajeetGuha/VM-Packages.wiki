@@ -5,6 +5,13 @@
 | dcode.vm | Utility for converting data found on desktop and mobile devices into human-readable timestamps. |
 
 
+## Lateral Movement
+
+| Package | Description |
+|---|---|
+| invoke-thehash.vm | Invoke-TheHash contains PowerShell functions for performing pass the hash WMI and SMB tasks. |
+
+
 ## Networking
 
 | Package | Description |
