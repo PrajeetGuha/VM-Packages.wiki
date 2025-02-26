@@ -5,19 +5,11 @@
 | dcode.vm | Utility for converting data found on desktop and mobile devices into human-readable timestamps. |
 
 
-## Lateral Movement
-
-| Package | Description |
-|---|---|
-| invoke-thehash.vm | Invoke-TheHash contains PowerShell functions for performing pass the hash WMI and SMB tasks. |
-
-
 ## Networking
 
 | Package | Description |
 |---|---|
 | netcat.vm | Netcat is a networking utility for reading from and writing to network connections using TCP or UDP. |
-| nmap.vm | Port scanning utility and nc replacement with extended features |
 
 
 ## Not Categorized
@@ -133,6 +125,7 @@
 | internal-monologue.vm | Internal Monologue Attack: Retrieving NTLM Hashes without Touching LSASS |
 | internet_detector.vm | Tool that changes the background and a taskbar icon if it detects internet connectivity |
 | inveigh.vm | Inveigh is a cross-platform .NET IPv4/IPv6 machine-in-the-middle tool for penetration testers. |
+| invoke-thehash.vm | Invoke-TheHash contains PowerShell functions for performing pass the hash WMI and SMB tasks. |
 | invokedosfuscation.vm | Invoke-DOSfuscation is a PowerShell v2.0+ compatible cmd.exe command obfuscation framework. |
 | invokeobfuscation.vm | Invoke-Obfuscation is a PowerShell v2.0+ compatible PowerShell command and script obfuscator. |
 | ipython.vm | A powerful interactive Python shell |
@@ -168,6 +161,7 @@
 | net-reactor-slayer.vm | NETReactorSlayer is an open source (GPLv3) deobfuscator and unpacker for Eziriz .NET Reactor. |
 | netgpppassword.vm | .NET/C# implementation of Get-GPPPassword. Retrieves the plaintext password and other information for accounts pushed through Group Policy Preferences. |
 | networkminer.vm | NetworkMiner is an open source Network Forensic Analysis Tool for Windows, but also works in Linux or Mac OS X. NetworkMiner can be used as a passive network sniffer in order to detect operating systems, sessions, hostnames, open ports etc. without putting any traffic on the network. NetworkMiner can also parse PCAP files for off-line analysis and to reassemble transmitted files and certificates from PCAP files. |
+| nmap.vm | Port scanning utility and nc replacement with extended features |
 | nodejs.vm | Metapackage for Node.js to ensure all packages use the same Node.js version. |
 | notepadplusplus.vm | Wrapper for Notepad++ |
 | notepadpp.plugin.compare.vm | ComparePlus plugin for Notepad++ |
