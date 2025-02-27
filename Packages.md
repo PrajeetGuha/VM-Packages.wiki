@@ -5,13 +5,6 @@
 | dcode.vm | Utility for converting data found on desktop and mobile devices into human-readable timestamps. |
 
 
-## Networking
-
-| Package | Description |
-|---|---|
-| netcat.vm | Netcat is a networking utility for reading from and writing to network connections using TCP or UDP. |
-
-
 ## Not Categorized
 
 | Package | Description |
@@ -110,7 +103,6 @@
 | ida.plugin.hrtng.vm | IDA Pro plugin with features such as decryption, automation, deobfuscation, patching, lib code recognition and pseudocode transformations. |
 | ida.plugin.ifl.vm | Interactive Functions List IDA Pro plugin. |
 | ida.plugin.lighthouse.vm | A powerful coverage explorer. |
-| ida.plugin.sigmaker.vm | Signature Maker Plugin for IDA Pro 8.3. |
 | ida.plugin.xray.vm | Hexrays decompiler plugin that colorizes and filters the decompiler's output based on regular expressions |
 | ida.plugin.xrefer.vm | Custom navigation interface within IDA. |
 | idafree.vm | Free version of IDA Pro, a powerful Interactive DisAssembler and debugger. |
