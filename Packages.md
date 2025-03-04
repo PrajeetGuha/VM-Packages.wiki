@@ -266,10 +266,7 @@
 | upx.vm | UPX is a free, secure, portable, extendable, high-performance executable packer for several executable formats. |
 | vb-decompiler-lite.vm | Visual Basic decompiler |
 | vbdec.vm | VBDec works as a VB6 disassembler, PCode debugger, structure viewer for all vb6 executables, and can generate IDA scripts to integrate structures and named function offsets. |
-| vcbuildtools.vm | Metapackage that requires the dependencies below:
-- visualstudio2017buildtools
-- visualstudio2017-workload-vctools
- |
+| vcbuildtools.vm | Metapackage that requires the dependencies visualstudio2017buildtools and visualstudio2017-workload-vctools |
 | vcredist140.vm | Metapackage for Python 3 to ensure all packages use the same Python version. |
 | visualstudio.vm | IDE. |
 | vnc-viewer.vm | Tool for connecting to and interacting with VNC servers. |
