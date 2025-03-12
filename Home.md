@@ -23,7 +23,7 @@ Ensure you check our documentation when starting contributing to the project:
 
 ## Automatically generated
 
-The **[[Packages]]** page documents the available packages per category and is automatically generated.
+The **[[Packages]]** page documents the available packages per category.
 
 ### Daily testing
 
