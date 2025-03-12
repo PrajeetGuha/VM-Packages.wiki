@@ -21,7 +21,11 @@ Ensure you check our documentation when starting contributing to the project:
 
 ***
 
-## Daily testing
+## Automatically generated
+
+The **[[Packages]]** page documents the available packages per category and is automatically generated.
+
+### Daily testing
 
 We run two test daily and store the results in the following two Wiki pages:
 * **[[Daily Failures]]**
