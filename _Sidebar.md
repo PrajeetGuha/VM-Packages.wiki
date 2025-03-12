@@ -1,3 +1,4 @@
+## [[Packages]]
 ## Documentation
 * **[[Chocolatey Packages]]**
   * [Package Structure](Chocolatey-packages#package-structure)
