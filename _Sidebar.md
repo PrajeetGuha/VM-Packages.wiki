@@ -1,6 +1,3 @@
-## [[Packages]]
-***
-
 ## Documentation
 * **[[Chocolatey Packages]]**
   * [Package Structure](Chocolatey-packages#package-structure)
@@ -21,7 +18,10 @@
 
 ***
 
-## Daily testing
+## Automatically generated
+* **[[Packages]]**
+
+### Daily testing
 * **[[Daily Failures]]**
 * **[MyGet Mismatches](MyGet-Version-Mismatches)**
 
