@@ -83,9 +83,45 @@ Before testing IDA related packages, such as IDA plugins:
    ```
    choco install libraries.python3.vm idafree.vm
    ```
-2. Install IDA Pro (using your installer) which will find the installed Python
+2. Install IDA Pro (using your installer) which will find the installed Python.
 
 #### Testing Node tools installed with `npm`
 
 Install `nodejs.vm`: `choco install nodejs.vm`.
+
+
+# Automated packages updates
+
+Out bot sends a PR weekly on Wednesdays to update packages executing the [update_packages.yml](https://github.com/mandiant/VM-Packages/blob/main/.github/workflows/update_packages.yml) GH workflow. This workflow can also be triggered manually by clicking `Run workflow`:
+
+![image](https://github.com/user-attachments/assets/f4a6b71c-6f0b-4474-afff-61467a324923)
+
+If the bot's PR hasn't been merged, the bot overwrites it when the [update_packages.yml](https://github.com/mandiant/VM-Packages/blob/main/.github/workflows/update_packages.yml) GH workflow is triggered again. If you review the PR, ensure it is merged before the bot overwrites it, as you most likely will have to review most of the changes again.
+
+It is recommended to review the automated package update PR in a weekly or bi-weekly basis, as this way the number of packages to test is smaller and the review faster. This also ensures we always have the latest version of the tools!
+
+## Testing package updates
+To review a PR with several package updates, you need to test every of the packages in the PR individually in a clean minimal FLARE-VM installation as described in the [_local testing_ section](#local-testing). Ensure the tool is installed and it executes as expected by:
+- **Checking the shortcut in the Tools directory starts the tool without issues**, or that the tool file(s) are downloaded correctly in case no shortcut is created.
+- **Quickly (no more than 2 minutes) testing the tool functionality**. This is important for packages in the FLARE-VM default configuration, but optional for other packages if you are not familiar with the tool. Examples:
+  - **Wireshark**: Start the tool and start capturing packages. Ensure some packages have been captured (if needed generating some traffic).
+      
+    ![image](https://github.com/user-attachments/assets/a0fe4083-63a7-41c3-8a27-10b11f8481f5)
+  - **capa**: execute in a cmd console `capa C:\Windows\System32\HOSTNAME.EXE` and check the output includes `query environment variable`.
+    
+    ![image](https://github.com/user-attachments/assets/ca50dd30-ecdf-4116-a98a-803479d12cbd)
+  - **CyberChef**: Start CyberChef from the Tools directory and test a simple recipe.
+    
+    ![image](https://github.com/user-attachments/assets/931e7d40-bc2a-41b9-9354-93334d62eec2)
+
+
+As the PR may contain a lot of packages, to speed the process up, you can test up to 5 different packages at the same time (running the script script `scripts/test/test_install.ps1` once for all of them) instead of completely independently. In this case, try to select packages that are unrelated (for example a Node and a Python tool are unlikely to require the same dependencies).
+
+
+### What to do if the tool testing fails?
+
+If testing a tool fails (for example if the tool does not run correctly):
+- In a clean minimal FLARE-VM installation, **install the current version of the package** from the MyGet feedback with `choco install <package_name>.vm`.
+- **If the issue is present in the current version, you can continue to update the package. Ensure there is an issue (or create one) to track the problem and write a comment in the package update PR saying that you encountered the issue but is unrelated to the update.**
+- **If the issue is NOT present in the current version, you need to remove the commit of the concrete package update from the PR or fix the package** (for example adding a missing dependency) in order to merge the rest of the updates. **If you remove the commit, ensure there is an issue (or create one) to track the problem and write a comment in the PR explaining it**. To remove the commit, [check out the PR locally](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/checking-out-pull-requests-locally) and remove the commit (for example using `git rebase -i <NUMBER_OF_COMMITS>`).
 
