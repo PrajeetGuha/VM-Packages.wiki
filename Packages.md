@@ -134,6 +134,7 @@ Do not edit it manually.
 | arsenalimagemounter.vm | Mounts the contents of disk images as complete disks in Windows. |
 | autopsy.vm | Autopsy is a graphical interface to The Sleuth Kit and other open source digital forensics tools. |
 | chainsaw.vm | Chainsaw provides a powerful 'first-response' capability to quickly identify threats within Windows forensic artefacts such as Event Logs and the MFT file. |
+| dcode.vm | Utility for converting data found on desktop and mobile devices into human-readable timestamps. |
 | event-log-explorer.vm | Software solution for viewing, analyzing and monitoring events recorded in Microsoft Windows event logs. |
 | evtxecmd.vm | Event log (evtx) parser with standardized CSV, XML, and json output! Custom maps, locked file support, and more! |
 | ftk-imager.vm | The tool provides full disk imaging capabilities, mount images, preview data from forensic images, and seamlessly export files in common forensic formats, with an option for RAM capture. |
