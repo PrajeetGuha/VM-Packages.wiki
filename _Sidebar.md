@@ -15,6 +15,7 @@
 * **[[Testing]]**
   * [Continuous Integration (CI) Testing](Testing#continuous-integration-ci-testing)
   * [Local testing](Testing#local-testing)
+  * [Automated packages updates](Testing#automated-packages-updates)
 
 ***
 
