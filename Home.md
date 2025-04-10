@@ -18,6 +18,7 @@ Ensure you check our documentation when starting contributing to the project:
 * **[[Testing]]**
   * [Continuous Integration (CI) Testing](Testing#continuous-integration-ci-testing)
   * [Local testing](Testing#local-testing)
+  * [Automated packages updates](Testing#automated-packages-updates)
 
 ***
 
