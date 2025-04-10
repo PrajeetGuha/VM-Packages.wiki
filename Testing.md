@@ -22,7 +22,7 @@ The best way to test packages is to install the `installer.vm` package with few 
 Follow the following steps to perform a minimal FLARE-VM installation (with very few packages) that you can use for testing.
 
 1. **Prepare a Windows 10 VM** and disable Windows Updates, Tamper Protection and Windows Defender as explained in the [_Pre-installation_ section of the FLARE-VM README](https://github.com/mandiant/flare-vm?tab=readme-ov-file#pre-installation). Take a snapshot named `BUILD-READY`.
-2. **Download the [FLARE-VM configuration file](https://github.com/mandiant/flare-vm/blob/main/config.xml) and modify it** to remove all `<package />` entries except `<package name="hashmyfiles.vm"/>` and `<package name="pma-labs.vm"/>`. `hashmyfiles.vm` installs `HashMyFiles`, a small utility useful to calculate SHA256 hashes (needed to create some packages). `pma-labs.vm` downloads binaries that can be useful for testing. These two packages do not install any other tools or dependencies that could affect testing.
+2. **Download the [FLARE-VM configuration file](https://github.com/mandiant/flare-vm/blob/main/config.xml) and modify it** to remove all `<package />` entries except `<package name="hashmyfiles.vm"/>` and `<package name="pma-labs.vm"/>`. `hashmyfiles.vm` installs `HashMyFiles`, a small utility useful to calculate SHA256 hashes (needed to create some packages). `pma-labs.vm` downloads binaries that can be useful for testing. These two packages do not install any other tools or dependencies that could affect testing, while are useful to ensure the installer works properly and for development and testing other tools.
     ```
     <packages>
         <package name="hashmyfiles.vm"/>
@@ -117,6 +117,7 @@ To review a PR with several package updates, you need to test every of the packa
 
 As the PR may contain a lot of packages, to speed the process up, you can test up to 5 different packages at the same time (running the script script `scripts/test/test_install.ps1` once for all of them) instead of completely independently. In this case, try to select packages that are unrelated (for example a Node and a Python tool are unlikely to require the same dependencies).
 
+Note we do not audit or review the tools, just verify that they appear to work correctly.
 
 ### What to do if the tool testing fails?
 
